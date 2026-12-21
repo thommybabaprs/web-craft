@@ -1,9 +1,5 @@
 <div align="center">
 
-<img src="./assets/banner.jpg" alt="web-craft banner" width="100%" />
-
-<br />
-
 # web-craft
 
 **Tek bir skill çağrısıyla jenerik AI şablonlarından uzak web siteleri, SaaS panelleri, AI ajan arayüzleri ve landing page'ler üretmek için modüler tasarım mühendisliği skill'i.**
@@ -18,6 +14,14 @@
 
 **[Canlı Site](https://thommybabaprs.github.io/web-craft/)** · [English](./README.md) · [Türkçe](./README.tr.md) · [SKILL.md](./SKILL.md) · [Örnek Sözleşme](./examples/design-contract.md) · [Katkı](./CONTRIBUTING.md)
 
+<br />
+
+<a href="https://kuzvio.vercel.app/">
+  <img src="./assets/showcase-kuzvio.jpg" alt="Kuzvio — web-craft ile yapılan gerçek site" width="100%" />
+</a>
+
+<sub><code>web-craft</code> ile yapıldı — <a href="https://kuzvio.vercel.app/">kuzvio.vercel.app</a></sub>
+
 </div>
 
 ---
@@ -29,18 +33,6 @@ Aşağıdaki görsellerin tamamı bu reponun kendi [GitHub Pages sitesinden](htt
 <p align="center">
   <a href="https://thommybabaprs.github.io/web-craft/">
     <img src="./assets/preview-hero.png" alt="web-craft canlı site hero ekran görüntüsü" width="100%" />
-  </a>
-</p>
-
----
-
-## `web-craft` ile yapılan gerçek proje
-
-Bu skill kullanılarak hazırlanmış canlı site — **[kuzvio.vercel.app](https://kuzvio.vercel.app/)**:
-
-<p align="center">
-  <a href="https://kuzvio.vercel.app/">
-    <img src="./assets/showcase-kuzvio.jpg" alt="Kuzvio — web-craft ile yapılan gerçek site" width="100%" />
   </a>
 </p>
 

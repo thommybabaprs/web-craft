@@ -1,9 +1,5 @@
 <div align="center">
 
-<img src="./assets/banner.jpg" alt="web-craft banner" width="100%" />
-
-<br />
-
 # web-craft
 
 **One modular skill for building high-craft websites, SaaS dashboards, AI-agent UIs, and landing pages without generic AI-slop templates.**
@@ -18,6 +14,14 @@
 
 **[Live Site](https://thommybabaprs.github.io/web-craft/)** · [English](./README.md) · [Türkçe](./README.tr.md) · [SKILL.md](./SKILL.md) · [Example Contract](./examples/design-contract.md) · [Contributing](./CONTRIBUTING.md)
 
+<br />
+
+<a href="https://kuzvio.vercel.app/">
+  <img src="./assets/showcase-kuzvio.jpg" alt="Kuzvio — real site built with web-craft" width="100%" />
+</a>
+
+<sub>Built with <code>web-craft</code> — <a href="https://kuzvio.vercel.app/">kuzvio.vercel.app</a></sub>
+
 </div>
 
 ---
@@ -29,18 +33,6 @@ Every screenshot below is captured directly in Chrome from this repo's own [GitH
 <p align="center">
   <a href="https://thommybabaprs.github.io/web-craft/">
     <img src="./assets/preview-hero.png" alt="web-craft live website hero preview" width="100%" />
-  </a>
-</p>
-
----
-
-## Built with `web-craft`
-
-Real production site created using this skill — **[kuzvio.vercel.app](https://kuzvio.vercel.app/)**:
-
-<p align="center">
-  <a href="https://kuzvio.vercel.app/">
-    <img src="./assets/showcase-kuzvio.jpg" alt="Kuzvio — real site built with web-craft" width="100%" />
   </a>
 </p>
 
@@ -150,7 +142,7 @@ web-craft/
 │   ├── resources.js
 │   └── .nojekyll
 ├── assets/
-│   ├── banner.jpg                     # Hero banner
+│   ├── showcase-kuzvio.jpg            # Real production site built with web-craft (kuzvio.vercel.app)
 │   ├── preview-hero.png               # Real Chrome capture of live hero
 │   ├── preview-compare.png            # Real Chrome capture of Before/After comparison
 │   ├── preview-pipeline.png           # Real Chrome capture of 6-step pipeline
