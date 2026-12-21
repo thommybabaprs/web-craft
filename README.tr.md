@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./assets/logo.svg" alt="web-craft logo" width="52" height="52" />
+
 # web-craft
 
 **Tek bir skill çağrısıyla jenerik AI şablonlarından uzak web siteleri, SaaS panelleri, AI ajan arayüzleri ve landing page'ler üretmek için modüler tasarım mühendisliği skill'i.**

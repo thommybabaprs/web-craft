@@ -140,6 +140,19 @@ function runLint(source) {
   return hits;
 }
 
+function WebCraftLogo() {
+  return (
+    <img
+      src={`${import.meta.env.BASE_URL}favicon.svg`}
+      alt=""
+      width="24"
+      height="24"
+      className="brand-logo"
+      aria-hidden="true"
+    />
+  );
+}
+
 export default function App() {
   const [installKey, setInstallKey] = useState("cli");
   const [copied, setCopied] = useState(false);
@@ -148,6 +161,8 @@ export default function App() {
   const [category, setCategory] = useState("all");
   const [pricing, setPricing] = useState("all");
   const [mcpOnly, setMcpOnly] = useState(false);
+  const [viewMode, setViewMode] = useState("rows");
+  const [expanded, setExpanded] = useState(false);
 
   const showcaseRef = useRef(null);
   const { scrollYProgress } = useScroll();
@@ -221,7 +236,7 @@ export default function App() {
           transition={{ duration: 0.45, ease: EASE_OUT }}
         >
           <a href="#" className="brand">
-            <span className="brand-mark" aria-hidden="true" />
+            <WebCraftLogo />
             web-craft
           </a>
 
@@ -731,52 +746,107 @@ export default function App() {
               >
                 MCP only
               </button>
+
+              <div className="view-toggle" role="group" aria-label="Layout view">
+                <button
+                  type="button"
+                  className={`view-btn ${viewMode === "rows" ? "active" : ""}`}
+                  aria-pressed={viewMode === "rows"}
+                  onClick={() => setViewMode("rows")}
+                >
+                  Rows
+                </button>
+                <button
+                  type="button"
+                  className={`view-btn ${viewMode === "cards" ? "active" : ""}`}
+                  aria-pressed={viewMode === "cards"}
+                  onClick={() => setViewMode("cards")}
+                >
+                  Cards
+                </button>
+              </div>
             </div>
 
-            <div className="explorer-count tabular" aria-live="polite">
-              {`Showing ${filtered.length} of ${RESOURCES.length} curated resources`}
-            </div>
-
-            <div className="table-wrap">
-              <table className="res-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Name</th>
-                    <th scope="col">Category</th>
-                    <th scope="col">Pricing &amp; license</th>
-                    <th scope="col">MCP</th>
-                    <th scope="col">Use case</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filtered.length === 0 ? (
-                    <tr>
-                      <td colSpan={5} className="empty-state">
-                        No matching resources. Clear filters or try a different term.
-                      </td>
-                    </tr>
-                  ) : (
-                    filtered.map((r) => (
-                      <tr key={r.name}>
-                        <td>
-                          <a className="res-name" href={r.url} target="_blank" rel="noopener noreferrer">
-                            {r.name}
-                          </a>
-                        </td>
-                        <td><span className="badge">{r.category}</span></td>
-                        <td>
-                          <div className="tabular">{r.pricing}</div>
-                          <div style={{ fontSize: "0.75rem", color: "var(--ink-muted)" }}>{r.license}</div>
-                        </td>
-                        <td>
-                          {r.mcp ? <span className="badge badge-accent">MCP</span> : <span style={{ color: "var(--ink-muted)" }}>—</span>}
-                        </td>
-                        <td className="res-desc">{r.desc}</td>
+            <div className="catalog-shell">
+              <div className={`catalog-scroll ${expanded ? "is-expanded" : ""}`}>
+                {filtered.length === 0 ? (
+                  <div className="empty-state">
+                    No matching resources. Clear filters or try a different term.
+                  </div>
+                ) : viewMode === "rows" ? (
+                  <table className="res-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Name</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Pricing &amp; license</th>
+                        <th scope="col">MCP</th>
+                        <th scope="col">Use case</th>
                       </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
+                    </thead>
+                    <tbody>
+                      {filtered.map((r) => (
+                        <tr key={r.name}>
+                          <td>
+                            <a className="res-name" href={r.url} target="_blank" rel="noopener noreferrer">
+                              {r.name}
+                            </a>
+                          </td>
+                          <td><span className="badge">{r.category}</span></td>
+                          <td>
+                            <div className="tabular">{r.pricing}</div>
+                            <div style={{ fontSize: "0.75rem", color: "var(--ink-muted)" }}>{r.license}</div>
+                          </td>
+                          <td>
+                            {r.mcp ? <span className="badge badge-accent">MCP</span> : <span style={{ color: "var(--ink-muted)" }}>—</span>}
+                          </td>
+                          <td className="res-desc">{r.desc}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ) : (
+                  <div className="res-cards">
+                    {filtered.map((r) => (
+                      <a
+                        key={r.name}
+                        className="res-card"
+                        href={r.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <div className="res-card-top">
+                          <span className="res-name">{r.name}</span>
+                          {r.mcp && <span className="badge badge-accent">MCP</span>}
+                        </div>
+                        <p className="res-card-desc">{r.desc}</p>
+                        <div className="res-card-meta tabular">
+                          <span className="badge">{r.category}</span>
+                          <span style={{ color: "var(--ink-muted)", fontSize: "0.74rem" }}>
+                            {r.pricing} · {r.license}
+                          </span>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="catalog-bar tabular" aria-live="polite">
+                <span>
+                  {`Showing ${filtered.length} of ${RESOURCES.length} curated resources`}
+                  {!expanded && filtered.length > 6 ? " · scroll inside panel" : ""}
+                </span>
+                {filtered.length > 6 && (
+                  <button
+                    type="button"
+                    className="copy-btn"
+                    onClick={() => setExpanded((v) => !v)}
+                  >
+                    {expanded ? "Collapse panel" : "Expand all"}
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </section>
@@ -786,7 +856,7 @@ export default function App() {
         <div className="container footer-grid">
           <div>
             <div className="brand" style={{ marginBottom: "8px" }}>
-              <span className="brand-mark" aria-hidden="true" />
+              <WebCraftLogo />
               web-craft
             </div>
             <p style={{ margin: 0, fontSize: "0.84rem", color: "var(--ink-muted)" }}>

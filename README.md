@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./assets/logo.svg" alt="web-craft logo" width="52" height="52" />
+
 # web-craft
 
 **One modular skill for building high-craft websites, SaaS dashboards, AI-agent UIs, and landing pages without generic AI-slop templates.**

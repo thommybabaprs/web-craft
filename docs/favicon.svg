@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="wcTile" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E2235"/>
+      <stop offset="100%" stop-color="#0A0B10"/>
+    </linearGradient>
+    <linearGradient id="wcStroke" x1="12" y1="18" x2="52" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#D7DDF8"/>
+      <stop offset="100%" stop-color="#7B88F0"/>
+    </linearGradient>
+    <linearGradient id="wcFacet" x1="30" y1="22" x2="50" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B97FF"/>
+      <stop offset="100%" stop-color="#4F5BC4"/>
+    </linearGradient>
+    <linearGradient id="wcRim" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#7B88F0" stop-opacity="0.32"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#wcTile)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="15.5" stroke="url(#wcRim)"/>
+
+  <!-- Precision folded geometric "W" / drafting prism -->
+  <path d="M13 20H21.2L26.2 38.2L31.2 24.4H34.2L27.4 45.2H20.8L13 20Z" fill="url(#wcStroke)"/>
+  <path d="M31.2 24.4H36.6L41.4 38.2L46.4 20H53.2L45.2 45.2H38.6L31.2 24.4Z" fill="url(#wcFacet)"/>
+  <circle cx="32.1" cy="18.2" r="2.6" fill="#FFFFFF"/>
+</svg>
