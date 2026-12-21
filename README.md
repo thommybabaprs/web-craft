@@ -34,6 +34,18 @@ Every screenshot below is captured directly in Chrome from this repo's own [GitH
 
 ---
 
+## Built with `web-craft`
+
+Real production site created using this skill — **[kuzvio.vercel.app](https://kuzvio.vercel.app/)**:
+
+<p align="center">
+  <a href="https://kuzvio.vercel.app/">
+    <img src="./assets/showcase-kuzvio.jpg" alt="Kuzvio — real site built with web-craft" width="100%" />
+  </a>
+</p>
+
+---
+
 ## Default output vs. `web-craft`
 
 <p align="center">

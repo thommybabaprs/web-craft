@@ -34,6 +34,18 @@ Aşağıdaki görsellerin tamamı bu reponun kendi [GitHub Pages sitesinden](htt
 
 ---
 
+## `web-craft` ile yapılan gerçek proje
+
+Bu skill kullanılarak hazırlanmış canlı site — **[kuzvio.vercel.app](https://kuzvio.vercel.app/)**:
+
+<p align="center">
+  <a href="https://kuzvio.vercel.app/">
+    <img src="./assets/showcase-kuzvio.jpg" alt="Kuzvio — web-craft ile yapılan gerçek site" width="100%" />
+  </a>
+</p>
+
+---
+
 ## Varsayılan çıktı vs. `web-craft`
 
 <p align="center">
