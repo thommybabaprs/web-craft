@@ -2,6 +2,11 @@
 
 All notable changes to `web-craft` are documented here.
 
+## v1.3.1 — 2026-12-21
+
+- Turned the 91-resource catalog into a fixed-height frosted glass scroll panel with sticky table header, custom dark scrollbar, `Rows`/`Cards` toggle, and `Expand all` control.
+- Added geometric folded-prism `web-craft` logo mark (`assets/logo.svg`, `site/public/favicon.svg`) across navbar, footer, favicon, and both READMEs.
+
 ## v1.3.0 — 2026-12-21
 
 - Added React 19 + Vite + `motion` v12 showcase app under `site/` compiling directly into `docs/` for zero-config GitHub Pages hosting.

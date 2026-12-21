@@ -370,7 +370,7 @@ export default function App() {
             >
               <div className="metric-item"><span className="metric-val">91</span><span className="metric-label">sources</span></div>
               <div className="metric-item"><span className="metric-val">12</span><span className="metric-label">lint rules</span></div>
-              <div className="metric-item"><span className="metric-val">React + Motion</span><span className="metric-label">v1.3.0</span></div>
+              <div className="metric-item"><span className="metric-val">React + Motion</span><span className="metric-label">v1.3.1</span></div>
               <div className="metric-item"><span className="metric-val">MIT</span><span className="metric-label">open</span></div>
             </motion.div>
           </div>
