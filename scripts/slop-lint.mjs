@@ -90,6 +90,30 @@ const RULES = [
     pattern: /font-family\s*:\s*['"]?(?:Inter|Roboto|Arial|Open Sans)\b/gi,
     message: "Default system/template font detected. Confirm intentional pairing for this brand.",
   },
+  {
+    id: "APP-01",
+    severity: "warn",
+    pattern: /<input\b[^>]*type\s*=\s*["']checkbox["']/gi,
+    message: "Raw HTML checkbox detected. Prefer an accessible styled Switch/Checkbox primitive (Radix/shadcn) in product UI and Settings modals.",
+  },
+  {
+    id: "APP-02",
+    severity: "warn",
+    pattern: /<input\b[^>]*type\s*=\s*["']number["']/gi,
+    message: "Raw HTML number input detected. Consider a live stepper (- / value / +) or slider instead of a default spinner + Update button.",
+  },
+  {
+    id: "COPY-04",
+    severity: "warn",
+    pattern: /\btokio::process::Command\b|\(subprocess\)|\btauri::command\b/gi,
+    message: "Implementation internal leaked into UI code. Keep user-facing copy plain and human-readable.",
+  },
+  {
+    id: "COPY-05",
+    severity: "warn",
+    pattern: /Anahtar\s*\/\s*komut\s*yok|Key\s*\/\s*command\s*missing/gi,
+    message: "Lazy mixed status label detected. Give API providers and local CLI tools separate truthful states.",
+  },
 ];
 
 function walk(dir, files = []) {
@@ -161,7 +185,10 @@ if (files.length === 0) {
 console.log(`\nweb-craft slop-lint — scanned ${files.length} file(s) in ${targetDir}\n`);
 
 if (findings.length === 0) {
-  console.log("  PASS — zero anti-slop issues found.\n");
+  console.log("  PASS — zero regex pattern matches found.");
+  console.log("  Note: slop-lint is regex-only. It cannot detect card soup, awkward empty sidebars,");
+  console.log("        2016 single-column Settings modals, or visual hierarchy flaws.");
+  console.log("        Visual screenshot redline against real references is still mandatory.\n");
   process.exit(0);
 }
 
@@ -172,7 +199,8 @@ for (const f of findings) {
   console.log(`          ${f.message}`);
 }
 
-console.log(`\nSummary: ${errors.length} error(s), ${warns.length} warning(s)\n`);
+console.log(`\nSummary: ${errors.length} error(s), ${warns.length} warning(s)`);
+console.log("Note: regex checks alone never verify visual craft — complete Step 7 redline screenshot review.\n");
 
 if (errors.length > 0 || (strict && warns.length > 0)) {
   process.exit(1);

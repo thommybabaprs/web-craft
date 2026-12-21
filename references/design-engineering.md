@@ -25,6 +25,7 @@ Build tokens in CSS variables (`:root`) before styling components:
 - **Warm editorial light:** substrate `#FAF8F4` or `#FDFBF7`, surface `#FFFFFF`, hairline `rgba(24,24,27,0.09)`, deep charcoal/espresso ink `#18181B`, muted `#64646B`, one earthy or ink accent.
 - **Industrial / newsprint:** high-contrast off-white `#F1F0EC`, hard 1px rules `#1C1C1C`, utilitarian red/blue/black signal accent.
 - **Layered shadows over harsh borders:** when depicting elevation, prefer transparent multi-layer `box-shadow` (subtle 1px hairline ring + soft ambient drop) over thick opaque gray borders. It adapts smoothly across surfaces and light/dark themes.
+- **Desktop apps, dashboards & Settings modals:** for multi-pane workspaces, empty launch states, left-rail Settings dialogs, toggle switches, live steppers, truthful provider statuses, and UI primitive rules, read [references/app-and-modal-patterns.md](./app-and-modal-patterns.md).
 
 ## 3. Concentric radii & spacing geometry
 

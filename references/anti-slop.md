@@ -9,7 +9,9 @@ Treat this as a strict filter that removes template clichés without forcing eve
 Unless the user's explicit brand guidelines require them, avoid:
 
 - **Color tells:** lazy purple/indigo/violet radial glows on dark backgrounds, pale-blue default buttons, neon cyan-pink cyber gradients, pure harsh `#000` paired with pure `#FFF` without tonal nuance.
-- **Layout tells:** edge-to-edge identical sticky navbars crammed with links, `centered hero -> 3 identical icon cards -> pricing -> CTA -> footer` boilerplate repeated across every project, uniform spacing between every section, nested cards inside cards inside cards.
+- **Layout tells:** edge-to-edge identical sticky navbars crammed with links, `centered hero -> 3 identical icon cards -> pricing -> CTA -> footer` boilerplate repeated across every project, uniform spacing between every section, nested cards inside cards inside cards (card soup), twin giant empty sidebars on app launch, and 2016 single-column scrolling Settings modals.
+- **Control & status tells:** raw unstyled HTML `<input type="checkbox">` / `<input type="number">` paired with `"Update"`/`"Güncelle"` submit buttons; stamping the same amber warning badge on every unconfigured row (especially mixing API key providers and local CLI binaries with one lazy `"Key / command missing"` / `"Anahtar / komut yok"` label).
+- **Leaked internals tells:** exposing engineering plumbing in user-facing copy (`tokio::process::Command`, `(subprocess)`, raw IPC names, SQLite WAL details).
 - **Surface tells:** heavy drop shadows (`shadow-lg`/`shadow-xl` everywhere), thick uniform borders on every box, gratuitous glassmorphism where plain opaque layering reads better, decorative glowing blobs behind text.
 - **Typography tells:** defaulting blindly to `Inter`, `Roboto`, `Arial`, `Open Sans`, or `Helvetica` for expressive landing pages; single-word gradient headlines; oversized bold serif fonts forced onto utilitarian dashboards.
 - **Icon & graphic tells:** raw out-of-the-box thick-stroked icons scaled awkwardly inside colored circles; placeholder avatars/logos that look fake; decorative emojis used as section bullets or UI labels.
@@ -63,3 +65,7 @@ A build fails the anti-slop gate if any of these remain:
 - Horizontal scrollbar or overlapping/clipped text at mobile (`375px`/`390px`) or desktop (`1280px`/`1440px`).
 - `ease-in` on UI transitions or unconstrained `transition: all`.
 - Generic `<div>` click targets instead of `<button>` / `<a>`.
+- Raw unstyled `<input type="checkbox">` / `<input type="number">` + `"Update"` buttons in polished apps or Settings modals.
+- Nested card soup (more than 1 level of bordered rounded container inside a pane) or twin giant empty sidebars on launch.
+- Engineering internals leaked into user-facing labels or lazy identical status badges reused across unrelated provider types.
+- Skipping visual screenshot review because `slop-lint.mjs` returned `PASS` (regex checks cannot evaluate visual craft).

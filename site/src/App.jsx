@@ -42,39 +42,39 @@ const INSTALL_COMMANDS = {
 const PIPELINE = [
   {
     step: "Step 1",
-    tag: "contract",
-    title: "Write a 5-line contract",
-    body: "Lock audience, operating mode, substrate and accent, font pair, and macro layout before generating components.",
+    tag: "upstream reads",
+    title: "Read upstream skill repos",
+    body: "Open actual upstream files (taste-skill, unslop, impeccable, emilkowalski/skills, affectui, tastecode) instead of relying on summaries.",
   },
   {
     step: "Step 2",
-    tag: "context",
-    title: "Load targeted references",
-    body: "Read only the needed markdown guides from references/ instead of flooding the context window.",
+    tag: "visual refs",
+    title: "Inspect real screens first",
+    body: "Examine 2–3 real sites or search GitHub for novel app types and log concrete layout, panel, control, and spacing notes.",
   },
   {
     step: "Step 3",
-    tag: "toolchain",
-    title: "Pick the lightest stack",
-    body: "Match project type to Radix/shadcn, AI-agent kits, charts, Motion, Canvas/3D engines, or shader libraries.",
+    tag: "contract",
+    title: "Lock 5-line design contract",
+    body: "Define audience, mode (Operate/Read/Persuade/Experience), substrate/accent, type pair, and non-generic macro rhythm.",
   },
   {
     step: "Step 4",
-    tag: "motion + states",
-    title: "Build hero, motion & states",
-    body: "Establish tokens, scroll choreography, and framing first; cover loading, empty, error, focus-visible, and success states.",
+    tag: "primitives + motion",
+    title: "Build with real UI primitives",
+    body: "Use Tailwind/Radix/shadcn/Lucide/motion for dialogs, switches, steppers, drawers, and scroll choreography — never raw ugly HTML inputs.",
   },
   {
     step: "Step 5",
-    tag: "static gate",
-    title: "Run anti-slop & linter",
-    body: "Strip U1–U7 copy clutter and run scripts/slop-lint.mjs to catch slow easing, blocked paste, and focus regressions.",
+    tag: "9-pass + lint",
+    title: "9-pass unslop & regex scan",
+    body: "Run the ordered 9-pass cleanup and scripts/slop-lint.mjs as a mechanical helper (never as sole proof of craft).",
   },
   {
     step: "Step 6",
-    tag: "finish gate",
-    title: "Verify in real browser",
-    body: "Inspect live rendering across 390, 768, 1280, and 1440 widths for overflow, contrast, keyboard order, and console errors.",
+    tag: "redline gate",
+    title: "Side-by-side redline check",
+    body: "Compare live screenshots (empty state, active state, modals, mobile) directly against your Step 2 references and fix every defect.",
     gate: true,
   },
 ];
@@ -92,6 +92,10 @@ const LINT_RULES = [
   { id: "COPY-02", severity: "warn", pattern: />\s*0[1-9]\s*\/\/\s*</g, message: "Decorative 01 // numbering tell detected (U2)." },
   { id: "COPY-03", severity: "warn", pattern: /\b(?:Loading|Saving|Submitting|Processing)\.\.\./g, message: "Use typographic ellipsis (…) instead of three ASCII dots." },
   { id: "FONT-01", severity: "warn", pattern: /font-family\s*:\s*['"]?(?:Inter|Roboto|Arial|Open Sans)\b/gi, message: "Default template font detected. Confirm intentional pairing." },
+  { id: "APP-01", severity: "warn", pattern: /<input\b[^>]*type\s*=\s*["']checkbox["']/gi, message: "Raw HTML checkbox detected. Prefer a styled Switch/Checkbox primitive in product UI." },
+  { id: "APP-02", severity: "warn", pattern: /<input\b[^>]*type\s*=\s*["']number["']/gi, message: "Raw HTML number input detected. Consider a live stepper or slider." },
+  { id: "COPY-04", severity: "warn", pattern: /\btokio::process::Command\b|\(subprocess\)|\btauri::command\b/gi, message: "Implementation internal leaked into UI code. Keep user-facing copy plain." },
+  { id: "COPY-05", severity: "warn", pattern: /Anahtar\s*\/\s*komut\s*yok|Key\s*\/\s*command\s*missing/gi, message: "Lazy mixed status label detected. Give API keys and CLI binaries distinct states." },
 ];
 
 const SAMPLE_SLOP = [
@@ -369,8 +373,8 @@ export default function App() {
               transition={{ duration: 0.5, delay: 0.28, ease: EASE_OUT }}
             >
               <div className="metric-item"><span className="metric-val">91</span><span className="metric-label">sources</span></div>
-              <div className="metric-item"><span className="metric-val">12</span><span className="metric-label">lint rules</span></div>
-              <div className="metric-item"><span className="metric-val">React + Motion</span><span className="metric-label">v1.3.1</span></div>
+              <div className="metric-item"><span className="metric-val">16</span><span className="metric-label">lint rules</span></div>
+              <div className="metric-item"><span className="metric-val">React + Motion</span><span className="metric-label">v1.4.0</span></div>
               <div className="metric-item"><span className="metric-val">MIT</span><span className="metric-label">open</span></div>
             </motion.div>
           </div>

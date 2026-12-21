@@ -2,6 +2,17 @@
 
 All notable changes to `web-craft` are documented here.
 
+## v1.4.0 — 2026-12-21
+
+Real-world dogfooding fixes from building a Tauri + React desktop AI coding app (`switchboard`):
+
+- **Mandatory upstream reads:** Added `references/upstream-source-map.md` mapping exact upstream repo files (`Leonxlnx/taste-skill`, `heydamir/unslop`, `pbakaus/impeccable`, `emilkowalski/skills`, `jakubkrehel/make-interfaces-feel-better`, `vercel-labs/web-interface-guidelines`, `Nutlope/hallmark`, `flohoeller/affectui`, `Leonxlnx/tastecode`) to read before coding instead of relying on summaries alone.
+- **Mandatory visual inspection & redline gate:** `SKILL.md` now enforces a 7-step loop requiring proactive visual inspection of 2–3 real reference screens (plus proactive GitHub/web search for novel app categories) before designing, and side-by-side redline screenshot verification after building.
+- **Desktop app & modal patterns:** Added `references/app-and-modal-patterns.md` covering empty launch states (no twin giant empty sidebars), two-column Settings modals, custom toggle switches and live steppers, truthful distinct provider status labels, and banning leaked implementation internals (`tokio::process::Command`, `(subprocess)`).
+- **Stronger UI primitive guidance:** Clarified that "lightest stack" never means hand-rolling ugly raw HTML controls or skipping `Tailwind CSS` / `Radix UI` / `shadcn/ui` / `motion` for interactive web and desktop apps.
+- **Honest `slop-lint.mjs`:** Added `APP-01`, `APP-02`, `COPY-04`, and `COPY-05` warnings and an explicit disclaimer that regex checks never verify visual craft.
+- Updated `references/anti-slop.md`, `references/design-engineering.md`, `references/finish-gate.md`, and live site (`site/` → `docs/`).
+
 ## v1.3.1 — 2026-12-21
 
 - Turned the 91-resource catalog into a fixed-height frosted glass scroll panel with sticky table header, custom dark scrollbar, `Rows`/`Cards` toggle, and `Expand all` control.
