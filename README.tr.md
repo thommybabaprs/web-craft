@@ -10,13 +10,13 @@
   <a href="https://github.com/thommybabaprs/web-craft/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/thommybabaprs/web-craft/validate.yml?branch=main&style=flat-square&label=CI&labelColor=0A0A0C&color=22C55E" alt="CI Durumu" /></a>
   <a href="https://www.npmjs.com/package/web-craft-skill"><img src="https://img.shields.io/npm/v/web-craft-skill?style=flat-square&label=npm&labelColor=0A0A0C&color=CB3837" alt="npm version" /></a>
   <a href="https://thommybabaprs.github.io/web-craft/"><img src="https://img.shields.io/badge/canl%C4%B1%20site-GitHub%20Pages-FF4D1A?style=flat-square&labelColor=0A0A0C" alt="Canlı Site" /></a>
-  <a href="https://github.com/thommybabaprs/web-craft/releases"><img src="https://img.shields.io/badge/s%C3%BCr%C3%BCm-v1.5.0-F4F4F0?style=flat-square&labelColor=0A0A0C" alt="v1.5.0" /></a>
+  <a href="https://github.com/thommybabaprs/web-craft/releases"><img src="https://img.shields.io/badge/s%C3%BCr%C3%BCm-v1.6.0-F4F4F0?style=flat-square&labelColor=0A0A0C" alt="v1.6.0" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-111115?style=flat-square&labelColor=0A0A0C" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/kaynak-139%20se%C3%A7ili-111115?style=flat-square&labelColor=0A0A0C" alt="139 seçili kaynak" />
   <img src="https://img.shields.io/badge/slop--lint-PASS-22C55E?style=flat-square&labelColor=0A0A0C" alt="slop-lint pass" />
 </p>
 
-**[Canlı Site](https://thommybabaprs.github.io/web-craft/)** · [English](./README.md) · [Türkçe](./README.tr.md) · [SKILL.md](./SKILL.md) · [Örnek Sözleşme](./examples/design-contract.md) · [Katkı](./CONTRIBUTING.md)
+**[Canlı Site](https://thommybabaprs.github.io/web-craft/)** · [MANDATORY.md](./MANDATORY.md) · [SKILL.md](./SKILL.md) · [English](./README.md) · [Örnek Sözleşme](./examples/design-contract.md) · [Katkı](./CONTRIBUTING.md)
 
 <br />
 

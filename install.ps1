@@ -50,7 +50,12 @@ try {
             Copy-Item -Path (Join-Path $SrcFolder "*") -Destination (Join-Path $Dest $Folder) -Recurse -Force
         }
     }
-    Copy-Item -Path (Join-Path $SourceDir "SKILL.md") -Destination (Join-Path $Dest "SKILL.md") -Force
+    foreach ($RootFile in @("SKILL.md", "MANDATORY.md")) {
+        $SrcFile = Join-Path $SourceDir $RootFile
+        if (Test-Path $SrcFile) {
+            Copy-Item -Path $SrcFile -Destination (Join-Path $Dest $RootFile) -Force
+        }
+    }
 
     Write-Host "Installed $SkillName to: $Dest" -ForegroundColor Green
     Write-Host "Target mode: $Target"

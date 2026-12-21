@@ -16,6 +16,8 @@ description: >-
 
 A strict, visual-first design-engineering runbook. It orchestrates real upstream open-source skills (`taste-skill`, `unslop`, `impeccable`, `emilkowalski/skills`, `make-interfaces-feel-better`, `vercel-labs/web-interface-guidelines`, `hallmark`, `affectui`, `tastecode`) and 91 curated resources.
 
+> **MANDATORY FIRST READ:** Before starting **any** design, build, redesign, desktop app UI, dashboard, or polish task, read [MANDATORY.md](./MANDATORY.md) in full. It defines the non-negotiable rules for upstream repo inspection, the 30–40 real website/screen reference sweep, pixel-perfect engineering math, desktop/modal rigor, motion discipline, redline scoring, and honesty constraints.
+
 > **Core rule:** Do **not** wait for the user to hand you screenshots. Proactively read upstream skill files, visually inspect real reference sites (or search GitHub/web if the app is novel), lock a concrete visual direction, build with real UI primitives and motion, run a 9-pass cleanup, and visually redline your own rendered screenshot side-by-side against your references before finishing.
 
 ## Operating modes

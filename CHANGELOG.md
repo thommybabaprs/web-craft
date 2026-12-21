@@ -2,6 +2,11 @@
 
 All notable changes to `web-craft` are documented here.
 
+## v1.6.0 — 2026-12-21
+
+- Added `MANDATORY.md` at the repo root and wired it as the required first read in `SKILL.md`, `install.ps1`, `install.sh`, `package.json`, and GitHub Actions CI.
+- Covers deep upstream source-repository inspection across the 139-resource index, mandatory 30–40 real website/screen reference sweep with an inspection ledger, novel-app GitHub/web search rules, pixel-perfect geometry/typography/OKLCH/APCA contrast math, desktop app/modal/control standards, motion choreography, `U1`–`U7` copy rules, 9-pass cleanup, side-by-side redline scoring (`1–10`), honesty rules, and the mandatory completion report.
+
 ## v1.5.0 — 2026-12-21
 
 Expanded from 91 to **139 curated resources** and added a dedicated aesthetic styles guide:

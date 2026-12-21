@@ -36,7 +36,7 @@ jobs:
             if (!/\bdescription:\s*>?-?/m.test(skill)) {
               throw new Error("SKILL.md missing description frontmatter");
             }
-            const mdFiles = ["SKILL.md", "README.md", "README.tr.md", "CONTRIBUTING.md", "CHANGELOG.md", "examples/design-contract.md"];
+            const mdFiles = ["SKILL.md", "MANDATORY.md", "README.md", "README.tr.md", "CONTRIBUTING.md", "CHANGELOG.md", "examples/design-contract.md"];
             for (const f of fs.readdirSync("references")) {
               if (f.endsWith(".md")) mdFiles.push(path.join("references", f));
             }

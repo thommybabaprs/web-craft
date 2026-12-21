@@ -374,7 +374,7 @@ export default function App() {
             >
               <div className="metric-item"><span className="metric-val">139</span><span className="metric-label">sources</span></div>
               <div className="metric-item"><span className="metric-val">16</span><span className="metric-label">lint rules</span></div>
-              <div className="metric-item"><span className="metric-val">React + Motion</span><span className="metric-label">v1.5.0</span></div>
+              <div className="metric-item"><span className="metric-val">React + Motion</span><span className="metric-label">v1.6.0</span></div>
               <div className="metric-item"><span className="metric-val">MIT</span><span className="metric-label">open</span></div>
             </motion.div>
           </div>
@@ -871,6 +871,7 @@ export default function App() {
             <a href="https://github.com/thommybabaprs/web-craft" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://kuzvio.vercel.app/" target="_blank" rel="noopener noreferrer">Kuzvio</a>
             <a href="https://github.com/thommybabaprs/web-craft/blob/main/README.tr.md" target="_blank" rel="noopener noreferrer">Türkçe README</a>
+            <a href="https://github.com/thommybabaprs/web-craft/blob/main/MANDATORY.md" target="_blank" rel="noopener noreferrer">MANDATORY.md</a>
             <a href="https://github.com/thommybabaprs/web-craft/blob/main/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a>
             <a href="https://github.com/thommybabaprs/web-craft/releases" target="_blank" rel="noopener noreferrer">Releases</a>
           </div>

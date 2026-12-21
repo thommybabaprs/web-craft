@@ -52,6 +52,7 @@ rm -rf "$DEST"
 mkdir -p "$DEST/references" "$DEST/scripts" "$DEST/examples"
 
 cp "$SOURCE_DIR/SKILL.md" "$DEST/SKILL.md"
+cp "$SOURCE_DIR/MANDATORY.md" "$DEST/MANDATORY.md"
 cp -R "$SOURCE_DIR/references/." "$DEST/references/"
 cp -R "$SOURCE_DIR/scripts/." "$DEST/scripts/"
 cp -R "$SOURCE_DIR/examples/." "$DEST/examples/"
