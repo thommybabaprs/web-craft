@@ -1,0 +1,58 @@
+name: Validate web-craft
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check bash installer syntax
+        run: bash -n install.sh
+
+      - name: Check slop-lint syntax and lint React source
+        run: |
+          node --check scripts/slop-lint.mjs
+          node scripts/slop-lint.mjs site/src --strict
+
+      - name: Validate SKILL.md frontmatter, links, and local images
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const skill = fs.readFileSync("SKILL.md", "utf8");
+            if (!/^---\r?\nname:\s*web-craft\r?\n/.test(skill)) {
+              throw new Error("SKILL.md missing valid name frontmatter");
+            }
+            if (!/\bdescription:\s*>?-?/m.test(skill)) {
+              throw new Error("SKILL.md missing description frontmatter");
+            }
+            const mdFiles = ["SKILL.md", "README.md", "README.tr.md", "CONTRIBUTING.md", "CHANGELOG.md", "examples/design-contract.md"];
+            for (const f of fs.readdirSync("references")) {
+              if (f.endsWith(".md")) mdFiles.push(path.join("references", f));
+            }
+            const linkRe = /\]\((\.[^)#]+)\)/g;
+            const imgRe = /src="(\.[^"]+)"/g;
+            for (const file of mdFiles) {
+              const text = fs.readFileSync(file, "utf8");
+              let m;
+              while ((m = linkRe.exec(text)) !== null) {
+                const target = path.resolve(path.dirname(file), m[1]);
+                if (!fs.existsSync(target)) throw new Error("Broken link in " + file + ": " + m[1]);
+              }
+              while ((m = imgRe.exec(text)) !== null) {
+                const target = path.resolve(path.dirname(file), m[1]);
+                if (!fs.existsSync(target)) throw new Error("Broken img src in " + file + ": " + m[1]);
+              }
+            }
+            console.log("Validated", mdFiles.length, "markdown files and assets.");
+          '
