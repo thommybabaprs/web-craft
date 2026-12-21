@@ -8,6 +8,7 @@
 
 <p>
   <a href="https://github.com/thommybabaprs/web-craft/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/thommybabaprs/web-craft/validate.yml?branch=main&style=flat-square&label=CI&labelColor=0A0A0C&color=22C55E" alt="CI Durumu" /></a>
+  <a href="https://www.npmjs.com/package/web-craft-skill"><img src="https://img.shields.io/npm/v/web-craft-skill?style=flat-square&label=npm&labelColor=0A0A0C&color=CB3837" alt="npm version" /></a>
   <a href="https://thommybabaprs.github.io/web-craft/"><img src="https://img.shields.io/badge/canl%C4%B1%20site-GitHub%20Pages-FF4D1A?style=flat-square&labelColor=0A0A0C" alt="Canlı Site" /></a>
   <a href="https://github.com/thommybabaprs/web-craft/releases"><img src="https://img.shields.io/badge/s%C3%BCr%C3%BCm-v1.3.1-F4F4F0?style=flat-square&labelColor=0A0A0C" alt="v1.3.1" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-111115?style=flat-square&labelColor=0A0A0C" alt="MIT License" /></a>
@@ -94,6 +95,9 @@ curl -fsSL https://raw.githubusercontent.com/thommybabaprs/web-craft/main/instal
 ```bash
 node ./scripts/slop-lint.mjs src
 node ./scripts/slop-lint.mjs src --strict
+
+# Veya klonlamadan npm üzerinden çalıştır
+npx --package web-craft-skill slop-lint src
 ```
 
 Canlı denemek için: [thommybabaprs.github.io/web-craft/#playground](https://thommybabaprs.github.io/web-craft/#playground).

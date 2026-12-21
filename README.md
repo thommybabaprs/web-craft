@@ -8,6 +8,7 @@
 
 <p>
   <a href="https://github.com/thommybabaprs/web-craft/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/thommybabaprs/web-craft/validate.yml?branch=main&style=flat-square&label=CI&labelColor=0A0A0C&color=22C55E" alt="CI Status" /></a>
+  <a href="https://www.npmjs.com/package/web-craft-skill"><img src="https://img.shields.io/npm/v/web-craft-skill?style=flat-square&label=npm&labelColor=0A0A0C&color=CB3837" alt="npm version" /></a>
   <a href="https://thommybabaprs.github.io/web-craft/"><img src="https://img.shields.io/badge/live%20demo-GitHub%20Pages-FF4D1A?style=flat-square&labelColor=0A0A0C" alt="Live Demo" /></a>
   <a href="https://github.com/thommybabaprs/web-craft/releases"><img src="https://img.shields.io/badge/release-v1.3.1-F4F4F0?style=flat-square&labelColor=0A0A0C" alt="Release v1.3.1" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-111115?style=flat-square&labelColor=0A0A0C" alt="MIT License" /></a>
@@ -102,6 +103,9 @@ Zero dependencies. Runs in Node.js (`scripts/slop-lint.mjs`) and live in the bro
 ```bash
 node ./scripts/slop-lint.mjs src
 node ./scripts/slop-lint.mjs src --strict
+
+# Or run directly via npm without cloning
+npx --package web-craft-skill slop-lint src
 ```
 
 Checks: `MOTION-01`–`04` (`ease-in`, `transition: all`, `>=500ms`, `prefers-reduced-motion`), `A11Y-01`–`03` (`outline-none`, `div`/`span` `onClick`, blocked `onPaste`), `SLOP-01`–`02` (default purple/indigo gradients and glow shadows), `COPY-01`–`03` (`lorem ipsum`, `01 //`, ASCII `...`), and `FONT-01` (`Inter`/`Roboto`/`Arial`/`Open Sans`).
