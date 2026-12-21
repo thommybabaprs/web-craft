@@ -14,7 +14,7 @@
     "url": "https://github.com/thommybabaprs/web-craft/issues"
   },
   "bin": {
-    "slop-lint": "./scripts/slop-lint.mjs"
+    "slop-lint": "scripts/slop-lint.mjs"
   },
   "files": [
     "SKILL.md",
