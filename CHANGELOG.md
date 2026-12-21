@@ -2,6 +2,14 @@
 
 All notable changes to `web-craft` are documented here.
 
+## v1.2.0 — 2026-12-21
+
+- Built live GitHub Pages site (`docs/`) using `web-craft`'s own rules: `Space Grotesk` + `Instrument Serif` + `Plus Jakarta Sans` + `JetBrains Mono`, live HTML/CSS Before vs After showcase, interactive `slop-lint` playground, and searchable/filterable 91-resource table.
+- Replaced all crude hand-coded SVGs (`before-after.svg`, `workflow.svg`, `stack-map.svg`) with real Chrome-rendered PNG captures (`preview-hero.png`, `preview-compare.png`, `preview-pipeline.png`, `preview-playground.png`).
+- Verified `node scripts/slop-lint.mjs docs --strict` passes with 0 errors and 0 warnings.
+- Upgraded `install.ps1` and `install.sh` to support zero-clone one-line installs (`irm | iex` and `curl | bash`).
+- Added `package.json` (`web-craft-skill`) with `slop-lint` binary entry for npm publishing readiness.
+
 ## v1.1.0 — 2026-12-21
 
 - Added `scripts/slop-lint.mjs`, a zero-dependency static scanner checking UI code for motion, accessibility, copy, font, and gradient clichés (`MOTION-01`–`04`, `A11Y-01`–`03`, `SLOP-01`–`02`, `COPY-01`–`03`, `FONT-01`).

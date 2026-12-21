@@ -1,0 +1,45 @@
+{
+  "name": "web-craft-skill",
+  "version": "1.2.0",
+  "description": "Modular design-engineering skill for Antigravity, Claude Code, Cursor, and Codex with zero-dependency slop-lint scanner and 91 curated resources.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Thommy <200362362+thommybabaprs@users.noreply.github.com>",
+  "homepage": "https://thommybabaprs.github.io/web-craft/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thommybabaprs/web-craft.git"
+  },
+  "bugs": {
+    "url": "https://github.com/thommybabaprs/web-craft/issues"
+  },
+  "bin": {
+    "slop-lint": "./scripts/slop-lint.mjs"
+  },
+  "files": [
+    "SKILL.md",
+    "references/",
+    "scripts/",
+    "examples/",
+    "LICENSE",
+    "README.md",
+    "README.tr.md"
+  ],
+  "scripts": {
+    "lint:self": "node scripts/slop-lint.mjs docs --strict",
+    "check": "node --check scripts/slop-lint.mjs && node --check docs/app.js && node --check docs/resources.js"
+  },
+  "keywords": [
+    "design-engineering",
+    "anti-slop",
+    "ai-skills",
+    "claude-code",
+    "cursor",
+    "antigravity",
+    "ui-ux",
+    "slop-lint"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
