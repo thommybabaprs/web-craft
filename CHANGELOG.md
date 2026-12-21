@@ -2,6 +2,13 @@
 
 All notable changes to `web-craft` are documented here.
 
+## v1.3.0 — 2026-12-21
+
+- Added React 19 + Vite + `motion` v12 showcase app under `site/` compiling directly into `docs/` for zero-config GitHub Pages hosting.
+- Added scroll choreography and motion design across the live site: spring `scaleX` top scroll rail, `useScroll`/`useTransform` ambient aura parallax, scroll-scaled `kuzvio.vercel.app` showcase frame, shared `layoutId` install tabs and category pills, `AnimatePresence` linter/command transitions, and staggered `whileInView` glass cards (`viewport={{ once: true, amount: "some" }}`).
+- Wrapped the app root in `<MotionConfig reducedMotion="user">`.
+- Updated `SKILL.md` and `references/motion-and-3d.md` with scroll choreography and React Motion standards so future `web-craft` builds apply them automatically.
+
 ## v1.2.0 — 2026-12-21
 
 - Built live GitHub Pages site (`docs/`) using `web-craft`'s own rules: `Space Grotesk` + `Instrument Serif` + `Plus Jakarta Sans` + `JetBrains Mono`, live HTML/CSS Before vs After showcase, interactive `slop-lint` playground, and searchable/filterable 91-resource table.

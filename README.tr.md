@@ -6,7 +6,7 @@
 
 <p>
   <a href="https://thommybabaprs.github.io/web-craft/"><img src="https://img.shields.io/badge/canl%C4%B1%20site-GitHub%20Pages-FF4D1A?style=flat-square&labelColor=0A0A0C" alt="Canlı Site" /></a>
-  <a href="https://github.com/thommybabaprs/web-craft/releases"><img src="https://img.shields.io/badge/s%C3%BCr%C3%BCm-v1.2.0-F4F4F0?style=flat-square&labelColor=0A0A0C" alt="v1.2.0" /></a>
+  <a href="https://github.com/thommybabaprs/web-craft/releases"><img src="https://img.shields.io/badge/s%C3%BCr%C3%BCm-v1.3.0-F4F4F0?style=flat-square&labelColor=0A0A0C" alt="v1.3.0" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-111115?style=flat-square&labelColor=0A0A0C" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/kaynak-91%20se%C3%A7ili-111115?style=flat-square&labelColor=0A0A0C" alt="91 seçili kaynak" />
   <img src="https://img.shields.io/badge/slop--lint-PASS-22C55E?style=flat-square&labelColor=0A0A0C" alt="slop-lint pass" />

@@ -6,7 +6,7 @@
 
 <p>
   <a href="https://thommybabaprs.github.io/web-craft/"><img src="https://img.shields.io/badge/live%20demo-GitHub%20Pages-FF4D1A?style=flat-square&labelColor=0A0A0C" alt="Live Demo" /></a>
-  <a href="https://github.com/thommybabaprs/web-craft/releases"><img src="https://img.shields.io/badge/release-v1.2.0-F4F4F0?style=flat-square&labelColor=0A0A0C" alt="Release v1.2.0" /></a>
+  <a href="https://github.com/thommybabaprs/web-craft/releases"><img src="https://img.shields.io/badge/release-v1.3.0-F4F4F0?style=flat-square&labelColor=0A0A0C" alt="Release v1.3.0" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-111115?style=flat-square&labelColor=0A0A0C" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/resources-91%20curated-111115?style=flat-square&labelColor=0A0A0C" alt="91 curated resources" />
   <img src="https://img.shields.io/badge/slop--lint-PASS-22C55E?style=flat-square&labelColor=0A0A0C" alt="slop-lint pass" />
@@ -135,12 +135,11 @@ Browse, search, filter by category/pricing/MCP on the [live explorer](https://th
 ```text
 web-craft/
 ├── SKILL.md                           # Main entrypoint & 6-step orchestration
-├── docs/                              # Live GitHub Pages showcase + 91-resource explorer + playground
-│   ├── index.html
-│   ├── styles.css
-│   ├── app.js
-│   ├── resources.js
-│   └── .nojekyll
+├── site/                              # React 19 + Vite + Motion source (builds into docs/)
+│   ├── src/App.jsx
+│   ├── src/styles.css
+│   └── src/data/resources.js
+├── docs/                              # Built GitHub Pages bundle (live demo)
 ├── assets/
 │   ├── showcase-kuzvio.jpg            # Real production site built with web-craft (kuzvio.vercel.app)
 │   ├── preview-hero.png               # Real Chrome capture of live hero

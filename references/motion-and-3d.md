@@ -11,7 +11,18 @@ Synthesized from `emilkowalski/skills` (`animate`, `review-animations`), `vercel
 5. **Origin accuracy:** menus and popovers scale from their trigger anchor (`transform-origin`), not randomly from screen center or top-left.
 6. **Interruptible springs:** prefer springs for interactive, draggable, or rapidly toggled components so catching an element mid-flight preserves momentum instead of resetting. Increase damping if a spring feels rubbery or jelly-like.
 7. **Direct manipulation gestures:** during a drag/swipe, bind position 1:1 with the pointer (zero duration, zero easing). Hand off to a spring seeded with release velocity only when the user lets go.
-8. **GPU-only properties & reduced motion:** animate `transform`, `opacity`, and `clip-path`. Never write `transition: all`. Always honor `prefers-reduced-motion: reduce`.
+8. **GPU-only properties & reduced motion:** animate `transform`, `opacity`, and `clip-path`. Never write `transition: all`. Always honor `prefers-reduced-motion: reduce` (wrap React apps in `<MotionConfig reducedMotion="user">`).
+
+## 1.5 Scroll choreography & React Motion standards
+
+When building expressive landing pages or portfolios with React + `motion`:
+
+- **Wrap once:** put `<MotionConfig reducedMotion="user">` at the app root so every spring and scroll transform automatically honors OS accessibility settings.
+- **Scroll progress hairline:** mount a `1px–2px` `scaleX` progress bar at the viewport top wired to `useScroll()` + `useSpring({ stiffness: 260, damping: 32, restDelta: 0.001 })`.
+- **Safe `whileInView` reveals:** always pass `viewport={{ once: true, amount: "some" }}` so tall sections on mobile never stay stuck at `opacity: 0`. Keep vertical offsets subtle (`14px–24px`), durations short (`0.38s–0.52s`), and curve `ease: [0.22, 1, 0.36, 1]`.
+- **Scroll-linked depth:** reserve `useScroll` + `useTransform` on `transform` (`y`, `scale`, subtle `rotate`) for hero ambient auras and flagship showcase frames — never hijack native scrolling.
+- **Shared-element state:** use `layoutId` on active tab underlines, category pills, and segmented controls so selections glide continuously instead of blinking.
+- **Avoid bloat:** prefer CSS transitions (`transitions.dev`) for dense utilitarian dashboards (`Operate` mode); reach for `motion` when spatial continuity, shared layout pills, or scroll storytelling actually serve the page.
 
 ## 2. Motion, 2D/3D & shader tool matrix (all 19 resources)
 

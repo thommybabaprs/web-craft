@@ -1,5 +1,5 @@
-// Complete 91-resource index for web-craft GitHub Pages explorer.
-window.WEB_CRAFT_RESOURCES = [
+﻿// Complete 91-resource index for web-craft GitHub Pages explorer.
+export const RESOURCES = [
   // --- 1. UI libraries, charts & core tools (28) ---
   { name: "shadcn/ui", url: "https://ui.shadcn.com", category: "UI & Core", pricing: "Free", license: "MIT", mcp: false, desc: "Copy-in accessible React component registry built on Tailwind and Radix UI." },
   { name: "Tailwind CSS", url: "https://tailwindcss.com", category: "UI & Core", pricing: "Free", license: "MIT", mcp: false, desc: "Utility-first CSS framework powering modern component systems." },
@@ -17,7 +17,7 @@ window.WEB_CRAFT_RESOURCES = [
   { name: "beUI", url: "https://beui.dev", category: "UI & Core", pricing: "Free", license: "Open source", mcp: false, desc: "Animated web and Expo/React Native components, sound kits, and micro UI." },
   { name: "transitions.dev", url: "https://transitions.dev", category: "UI & Core", pricing: "Freemium", license: "Free CLI / Pro", mcp: false, desc: "Framework-agnostic namespaced CSS transitions and motion audit skill." },
   { name: "Arc UI", url: "https://uiarc.dev", category: "UI & Core", pricing: "Freemium", license: "OSS core / Pro", mcp: true, desc: "CSS Modules + Motion React library for calm, Tailwind-free apps." },
-  { name: "React Bits", url: "https://reactbits.dev", category: "UI & Core", pricing: "Freemium", license: "OSS / Pro $129+", mcp: true, desc: "Animated React text effects, backgrounds, and cards in 4 JS/TS × CSS/TW variants." },
+  { name: "React Bits", url: "https://reactbits.dev", category: "UI & Core", pricing: "Freemium", license: "OSS / Pro $129+", mcp: true, desc: "Animated React text effects, backgrounds, and cards in 4 JS/TS Ã— CSS/TW variants." },
   { name: "Magic UI", url: "https://magicui.design", category: "UI & Core", pricing: "Freemium", license: "MIT core / Pro $199", mcp: true, desc: "150+ animated landing page effects including Marquee, Bento Grid, and Border Beam." },
   { name: "Aceternity UI", url: "https://ui.aceternity.com", category: "UI & Core", pricing: "Freemium", license: "100+ free / $199", mcp: true, desc: "200+ high-impact 3D cards, spotlights, and particle hero sections." },
   { name: "21st.dev", url: "https://21st.dev", category: "UI & Core", pricing: "Freemium", license: "2 free/day / $6+", mcp: true, desc: "Community UI component registry with Magic MCP and Design Bug Bot." },
@@ -50,7 +50,7 @@ window.WEB_CRAFT_RESOURCES = [
   { name: "Frontend Slides", url: "https://github.com/zarazhangrui/frontend-slides", category: "Design Skills", pricing: "Free", license: "MIT", mcp: false, desc: "Zero-dependency animated HTML slide deck generator and PPTX converter." },
   { name: "unslop", url: "https://github.com/heydamir/unslop", category: "Design Skills", pricing: "Free", license: "CC BY 4.0", mcp: false, desc: "Ordered 9-pass refactor turning vibecoded UIs into domain-specific design." },
   { name: "anti-slop", url: "https://github.com/miqdadbadjuber/anti-slop", category: "Design Skills", pricing: "Free", license: "MIT", mcp: false, desc: "Hard-gate quality filter covering UI visuals, copywriting, and code comments." },
-  { name: "unslop-ui", url: "https://github.com/felipebasurto/unslop-ui", category: "Design Skills", pricing: "Free", license: "MIT", mcp: false, desc: "Subtractive checklist stripping U1–U7 AI tells from copy, dashboards, and charts." },
+  { name: "unslop-ui", url: "https://github.com/felipebasurto/unslop-ui", category: "Design Skills", pricing: "Free", license: "MIT", mcp: false, desc: "Subtractive checklist stripping U1â€“U7 AI tells from copy, dashboards, and charts." },
   { name: "lounchpad.com", url: "https://lounchpad.com", category: "Design Skills", pricing: "Paid", license: "Commercial", mcp: false, desc: "Platform distributing design systems, DESIGN.md kits, and token-lean skills." },
 
   // --- 3. Motion, 2D/3D, video & shaders (19) ---
@@ -76,8 +76,8 @@ window.WEB_CRAFT_RESOURCES = [
 
   // --- 4. Inspiration, real-world flows & curation (15) ---
   { name: "recordmee", url: "https://recordmee.com", category: "Inspiration", pricing: "Free", license: "Check site", mcp: false, desc: "Video showcases of modern web, agency, and 3D sites plus AI design prompts." },
-  { name: "Refero Styles", url: "https://styles.refero.design", category: "Inspiration", pricing: "Freemium", license: "Free / $10–$20/mo", mcp: true, desc: "Real product flows and AI-readable DESIGN.md style systems with Figma plugin." },
-  { name: "Godly", url: "https://godly.website", category: "Inspiration", pricing: "Free", license: "Gallery", mcp: false, desc: "Redirects to recent.design — curated WebGL, 3D, and typographic sites." },
+  { name: "Refero Styles", url: "https://styles.refero.design", category: "Inspiration", pricing: "Freemium", license: "Free / $10â€“$20/mo", mcp: true, desc: "Real product flows and AI-readable DESIGN.md style systems with Figma plugin." },
+  { name: "Godly", url: "https://godly.website", category: "Inspiration", pricing: "Free", license: "Gallery", mcp: false, desc: "Redirects to recent.design â€” curated WebGL, 3D, and typographic sites." },
   { name: "Recent Design", url: "https://recent.design", category: "Inspiration", pricing: "Free", license: "Gallery", mcp: false, desc: "Formerly Godly: ad-free web, UI, motion, branding, and print archive." },
   { name: "The Internet Designs", url: "https://theinternetdesigns.com", category: "Inspiration", pricing: "Free", license: "Open source", mcp: false, desc: "Open-source Next.js archive curating UI, motion, and 3D work from X/Pinterest." },
   { name: "Mobbin", url: "https://mobbin.com", category: "Inspiration", pricing: "Freemium", license: "Free / $10/mo yr", mcp: true, desc: "Huge real-world iOS, Android, and web screen and flow archive with Deep Search." },
@@ -86,8 +86,8 @@ window.WEB_CRAFT_RESOURCES = [
   { name: "Inspora", url: "https://inspora.design", category: "Inspiration", pricing: "Free", license: "Gallery", mcp: false, desc: "Ad-free editorial archive spanning Web, Brand, Product, Motion, 3D, and Print." },
   { name: "Landingfolio", url: "https://landingfolio.com", category: "Inspiration", pricing: "Freemium", license: "Free / ~$59 life", mcp: true, desc: "Landing page gallery plus Tailwind, React, Vue, Webflow, and Figma sections." },
   { name: "Landdding", url: "https://landdding.com", category: "Inspiration", pricing: "Freemium", license: "Free / $4/mo", mcp: false, desc: "Focused landing-page inspiration gallery with category filters." },
-  { name: "Wedoflow", url: "https://wedoflow.com", category: "Inspiration", pricing: "Paid", license: "$34–$169 / Pass", mcp: false, desc: "200+ commercial Webflow templates for SaaS, agencies, and ecommerce." },
-  { name: "Modulify", url: "https://modulify.ai", category: "Inspiration", pricing: "Freemium", license: "Free / $20–$40/mo", mcp: true, desc: "Prompt/screenshot-to-site AI builder with CMS, SQL, analytics, and hosting." },
+  { name: "Wedoflow", url: "https://wedoflow.com", category: "Inspiration", pricing: "Paid", license: "$34â€“$169 / Pass", mcp: false, desc: "200+ commercial Webflow templates for SaaS, agencies, and ecommerce." },
+  { name: "Modulify", url: "https://modulify.ai", category: "Inspiration", pricing: "Freemium", license: "Free / $20â€“$40/mo", mcp: true, desc: "Prompt/screenshot-to-site AI builder with CMS, SQL, analytics, and hosting." },
   { name: "Wonderlist", url: "https://wonderlist.design", category: "Inspiration", pricing: "Paid", license: "Check site", mcp: false, desc: "100+ Figma website concepts and 1,100+ pages ready for Framer/Webflow." },
   { name: "Shotreel", url: "https://shotreel.app", category: "Inspiration", pricing: "Freemium", license: "Free / $15/mo", mcp: false, desc: "Client-side converter turning screenshots into 3D looping showcase videos." },
 
@@ -101,3 +101,4 @@ window.WEB_CRAFT_RESOURCES = [
   { name: "Neat Icons", url: "https://www.neaticons.com", category: "Patterns & Assets", pricing: "Freemium", license: "1.2k free / ~$49", mcp: true, desc: "Static and animated icons for React, Next.js, SVG, Figma, and CLI/MCP." },
   { name: "Backgrounds Supply", url: "https://www.backgrounds.supply", category: "Patterns & Assets", pricing: "Freemium", license: "Free / ~$49 life", mcp: false, desc: "Hand-crafted gradients, 4K/6K textures, loops, and Midjourney prompts." }
 ];
+

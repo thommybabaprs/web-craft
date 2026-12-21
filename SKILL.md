@@ -63,7 +63,7 @@ Never install heavy animation or 3D libraries just to fade in a card.
 1. Build the navigation, hero section, and design tokens (`:root` / CSS variables) first. Verify composition, contrast, and above-the-fold framing before expanding to secondary sections.
 2. Cover every real UI state beyond the happy path: **loading**, **empty**, **error**, **disabled**, **focus-visible**, and **success**.
 3. Keep numbers aligned (`font-variant-numeric: tabular-nums`), keep nested radii concentric (`outer = inner + padding`), and use semantic HTML (`<button>`, `<a>`, `<label>`, `<table>`).
-4. Respect `prefers-reduced-motion` on every transition, animation, and looping video.
+4. Apply purposeful scroll and interaction choreography when using React + `motion` (scroll progress bar, subtle parallax/scale on hero or showcase media, `layoutId` shared tab/filter pills, staggered `whileInView` reveals with `viewport={{ once: true, amount: "some" }}`, GPU-only `transform`/`opacity`), and respect `prefers-reduced-motion` / `<MotionConfig reducedMotion="user">` everywhere.
 
 ### Step 5: Run the anti-slop pass
 

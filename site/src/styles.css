@@ -386,18 +386,31 @@ textarea:focus-visible {
   overflow-x: auto;
 }
 
+/* Scroll progress hairline */
+.scroll-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, #5e6ad2, #a5b4fc, #38bdf8);
+  z-index: 60;
+  pointer-events: none;
+}
+
 .tab-btn {
+  position: relative;
   flex: 1;
   background: transparent;
   border: 0;
-  border-bottom: 2px solid transparent;
   padding: 12px 10px;
   font-size: 0.75rem;
   font-family: var(--font-mono);
   color: var(--ink-muted);
   cursor: pointer;
   white-space: nowrap;
-  transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+  transition: color 150ms var(--ease-out);
 }
 
 .tab-btn:hover {
@@ -406,8 +419,59 @@ textarea:focus-visible {
 
 .tab-btn[aria-selected="true"] {
   color: var(--ink);
-  border-bottom-color: var(--accent-hover);
-  background: linear-gradient(180deg, rgba(94, 106, 210, 0.14), rgba(94, 106, 210, 0.02));
+}
+
+.tab-active-bg {
+  position: absolute;
+  inset: 0;
+  border-bottom: 2px solid var(--accent-hover);
+  background: linear-gradient(180deg, rgba(94, 106, 210, 0.16), rgba(94, 106, 210, 0.02));
+  pointer-events: none;
+}
+
+.tab-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* Shared-layout category filter pills */
+.cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.cat-pill {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.8125rem;
+  font-family: var(--font-mono);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+}
+
+.cat-pill:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.cat-pill.active {
+  color: var(--ink);
+  border-color: var(--accent-border);
+}
+
+.cat-pill-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  box-shadow: 0 0 18px rgba(94, 106, 210, 0.28);
+  pointer-events: none;
 }
 
 .install-body {
