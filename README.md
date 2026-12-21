@@ -9,23 +9,32 @@
 **One modular skill for building high-craft websites, SaaS dashboards, AI-agent UIs, and landing pages without generic AI-slop templates.**
 
 <p>
+  <a href="https://github.com/thommybabaprs/web-craft/releases"><img src="https://img.shields.io/badge/release-v1.1.0-FF4D1A?style=flat-square&labelColor=0A0A0C" alt="Release v1.1.0" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-111115?style=flat-square&labelColor=0A0A0C" alt="MIT License" /></a>
-  <img src="https://img.shields.io/badge/resources-91%20curated-FF4D1A?style=flat-square&labelColor=0A0A0C" alt="91 curated resources" />
-  <img src="https://img.shields.io/badge/agents-Antigravity%20%7C%20Claude%20%7C%20Cursor%20%7C%20Codex-F4F4F0?style=flat-square&labelColor=0A0A0C" alt="Supported agents" />
-  <img src="https://img.shields.io/badge/structure-progressive%20disclosure-111115?style=flat-square&labelColor=0A0A0C" alt="Progressive disclosure" />
+  <img src="https://img.shields.io/badge/resources-91%20curated-F4F4F0?style=flat-square&labelColor=0A0A0C" alt="91 curated resources" />
+  <img src="https://img.shields.io/badge/slop--lint-zero%20deps-22C55E?style=flat-square&labelColor=0A0A0C" alt="Zero-dependency linter" />
+  <img src="https://img.shields.io/badge/agents-Antigravity%20%7C%20Claude%20%7C%20Cursor%20%7C%20Codex-111115?style=flat-square&labelColor=0A0A0C" alt="Supported agents" />
 </p>
 
-[English](./README.md) · [Türkçe](./README.tr.md) · [SKILL.md](./SKILL.md) · [References](./references/)
+[English](./README.md) · [Türkçe](./README.tr.md) · [SKILL.md](./SKILL.md) · [Example Contract](./examples/design-contract.md) · [Contributing](./CONTRIBUTING.md)
 
 </div>
 
 ---
 
-## Why web-craft
+## Before & After
 
-Left unguided, coding agents fall back onto the same predictable layout: purple radial glow, `Inter` font, three identical icon cards, redundant subtitles, `ease-in` transitions, and missing error/empty states.
+Left unguided, coding agents repeat the same template: purple radial glow, floating eyebrow pill, gradient headline, `01 //` numbering, and three identical cards. `web-craft` replaces that reflex with domain-grounded direction, concentric geometry, restrained accents, and a runnable lint gate.
 
-`web-craft` turns a single skill invocation into a structured design-engineering workflow. It uses **progressive disclosure** so the agent loads only the reference file it needs for the task at hand instead of stuffing 91 sites into context every turn.
+<p align="center">
+  <img src="./assets/before-after.svg" alt="Comparison between default AI slop output and web-craft output" width="100%" />
+</p>
+
+---
+
+## Execution Pipeline
+
+`web-craft` uses **progressive disclosure**. `SKILL.md` stays short and directs the agent to read only the reference file required for the active task instead of dumping 91 sites into context every turn.
 
 <p align="center">
   <img src="./assets/workflow.svg" alt="web-craft 6-step execution pipeline" width="100%" />
@@ -35,76 +44,89 @@ Left unguided, coding agents fall back onto the same predictable layout: purple 
 
 ## Quick install
 
-### Windows (PowerShell)
-
-```powershell
-# Antigravity (global — default)
-.\install.ps1
-
-# Other agents
-.\install.ps1 -Target claude
-.\install.ps1 -Target cursor
-.\install.ps1 -Target codex
-
-# Current project only (.agents/skills/web-craft)
-.\install.ps1 -Target project
-```
-
-### macOS / Linux (Bash)
+### One command (skills CLI)
 
 ```bash
-# Antigravity (global — default)
-bash ./install.sh
-
-# Other agents
-bash ./install.sh --target claude
-bash ./install.sh --target cursor
-bash ./install.sh --target codex
-
-# Current project only (.agents/skills/web-craft)
-bash ./install.sh --target project
-```
-
-### Install from GitHub
-
-```bash
-# Any supported agent via skills CLI
 npx skills add thommybabaprs/web-craft
-
-# Or clone and run the installer
-git clone https://github.com/thommybabaprs/web-craft.git && cd web-craft && bash ./install.sh
 ```
 
-PowerShell:
+### Windows (PowerShell)
 
 ```powershell
 git clone https://github.com/thommybabaprs/web-craft.git; cd web-craft; .\install.ps1
 ```
 
----
+Optional targets: `-Target antigravity` (default), `-Target claude`, `-Target cursor`, `-Target codex`, `-Target project` (`.agents/skills/web-craft`).
 
-## What changes in practice
+### macOS / Linux (Bash)
 
-| Default AI output | With `web-craft` |
-|---|---|
-| Generic purple/indigo glow hero | Domain-grounded substrate, hairline rules, one restrained accent |
-| `Inter` / `Roboto` everywhere | Intentional font pair (max 2 families + mono), `tabular-nums`, `text-wrap: balance` |
-| Eyebrow spam (`INTRODUCING…`), `01 //`, echoing subtitles | `U1`–`U7` copy audit strips decorative clutter and botsplaining |
-| Nested cards with mismatched corners | Concentric border radii (`outer = inner + padding`), layered shadows |
-| `ease-in` lag and `transition: all` | `ease-out` / interruptible springs, sub-300ms UI budget, `prefers-reduced-motion` |
-| Happy-path JSX only | Loading, empty, error, focus-visible, and disabled states built in |
-| Guessed layout correctness | Browser finish gate checked at `390`, `768`, `1280`, and `1440` widths |
+```bash
+git clone https://github.com/thommybabaprs/web-craft.git && cd web-craft && bash ./install.sh
+```
+
+Optional targets: `--target antigravity` (default), `--target claude`, `--target cursor`, `--target codex`, `--target project`.
 
 ---
 
-## Four operating modes
+## Stack selection matrix
 
-Invoke `web-craft` with plain language (English or Turkish). It picks the matching mode:
+<p align="center">
+  <img src="./assets/stack-map.svg" alt="web-craft stack selection matrix by project type" width="100%" />
+</p>
 
-- **Build** — Design contract → reference loading → stack pick → tokens & hero first → states → anti-slop pass → browser finish gate.
-- **Refactor / Unslop** — Audits an existing UI, sets a 5-line domain direction, then runs the ordered 9-pass cleanup (spacing, color, icons, copy, typography, layout, details, visuals, motion).
-- **Polish** — Fixes defects in batched passes without turning a refinement request into a hidden redesign.
-- **Critique / Audit** — Returns ranked findings (`blocking`, `major`, `minor`) with concrete fixes.
+---
+
+## Prompt recipes
+
+Call `web-craft` in English or Turkish — it chooses the right mode automatically.
+
+| Mode | Example prompt | What happens |
+|---|---|---|
+| **Build** | `"Use web-craft to build a landing page for an invoice reconciliation SaaS. Light editorial look."` | Writes a 5-line design contract, picks fonts/palette/stack, builds hero + states, runs `slop-lint.mjs` and browser checks |
+| **Refactor / Unslop** | `"Run web-craft unslop on src/components — it looks generic and vibecoded."` | Audits clichés, sets a 5-line domain direction, runs the 9-pass cleanup (spacing → color → icons → copy → type → layout → details → visuals → motion) |
+| **Polish** | `"Use web-craft polish on the pricing section without redesigning the brand."` | Fixes alignment, concentric radii, contrast, states, and motion in batched passes while preserving the existing look |
+| **Critique / Audit** | `"Audit localhost:3000 with web-craft and list every defect by severity."` | Inspects code + rendered viewports (`390`, `768`, `1280`, `1440`) and returns ranked findings with exact fixes |
+
+---
+
+## Built-in static scanner (`scripts/slop-lint.mjs`)
+
+Zero dependencies. Runs anywhere Node.js is installed — locally, by your agent in Step 5, or in CI.
+
+```bash
+# Scan a project directory
+node ./scripts/slop-lint.mjs src
+
+# Treat warnings as failures (strict CI mode)
+node ./scripts/slop-lint.mjs src --strict
+```
+
+Checks included:
+
+- `MOTION-01`–`04` — bans `ease-in` on UI transitions, `transition: all`, slow `>=500ms` transitions, and missing `prefers-reduced-motion`
+- `A11Y-01`–`03` — catches `outline-none` without `focus-visible`, `div`/`span` `onClick`, and blocked `onPaste`
+- `SLOP-01`–`02` — flags default purple/indigo gradients and colored glow shadows
+- `COPY-01`–`03` — flags `lorem ipsum`, decorative `01 //` numbering, and ASCII `...` instead of `…`
+- `FONT-01` — flags `Inter`, `Roboto`, `Arial`, or `Open Sans` defaults
+
+---
+
+## What's inside (91 curated resources)
+
+<details>
+<summary><strong>Browse category breakdown</strong></summary>
+
+| Category | Count | Key highlights | Reference |
+|---|---:|---|---|
+| UI libraries, charts & core tools | 28 | `shadcn/ui`, `Radix UI`, `Tailwind CSS`, `Lucide`, `Sonner`, `dnd-kit`, `Recharts`, `EvilCharts`, `affectUI`, `BoardUI`, `Kobra`, `Magic UI`, `React Bits`, `Motion Primitives`, `Cult UI`, `Animate UI`, `Arc UI`, `beUI`, `transitions.dev`, `Bencho`, `21st.dev`, `Aceternity UI`, `HorizonX`, `Penpot`, `Storybook`, `Playwright` | [ui-stack-catalog.md](./references/ui-stack-catalog.md) |
+| AI design skills & anti-slop repos | 21 | `impeccable`, `taste-skill`, `emilkowalski/skills`, `make-interfaces-feel-better`, `vercel-labs/web-interface-guidelines`, `hallmark`, `ui-ux-pro-max-skill`, `open-design`, `diagram-design`, `archify`, `unslop`, `anti-slop`, `unslop-ui`, `thinkui`, `uizze` | [ui-stack-catalog.md](./references/ui-stack-catalog.md) |
+| Motion, 2D/3D, video & shaders | 19 | `motion`, `anime` v4, `Remotion` + skills, `lottie-web`, `Manim`, `Motion Canvas`, `Konva`, `Two.js`, `gifenc`, `Shifty`, `LUME`, `TweenJS`, `ola`, `Scrolltide`, `60fps.design`, `motionin.design`, `paperanimation.ai` | [motion-and-3d.md](./references/motion-and-3d.md) |
+| Real-world inspiration & flows | 15 | `Mobbin`, `styles.refero.design`, `recent.design` (ex-Godly), `posts.design`, `Landingfolio`, `Inspora`, `on.design`, `theinternetdesigns.com`, `recordmee`, `Landdding`, `Wedoflow`, `Modulify`, `Wonderlist`, `Shotreel` | [inspiration-and-assets.md](./references/inspiration-and-assets.md) |
+| Section patterns & brand assets | 8 | `navbar.gallery`, `cta.gallery`, `footer.design`, `fontinlogo.com`, `logotouse.com`, `iconly.design`, `neaticons.com`, `backgrounds.supply` | [inspiration-and-assets.md](./references/inspiration-and-assets.md) |
+
+</details>
+
+Closed-source/paid libraries (`Kobra`, `Aceternity UI Pro`, `Mobbin Pro`, etc.) and live MCP servers are documented with licensing and pricing notes — nothing proprietary is bundled in this repo.
 
 ---
 
@@ -114,8 +136,14 @@ Invoke `web-craft` with plain language (English or Turkish). It picks the matchi
 web-craft/
 ├── SKILL.md                           # Main entrypoint & 6-step orchestration
 ├── assets/
-│   ├── banner.jpg                     # Editorial Swiss hero banner
-│   └── workflow.svg                   # 6-step pipeline diagram
+│   ├── banner.jpg                     # Swiss editorial hero banner
+│   ├── before-after.svg               # Default AI slop vs web-craft visual comparison
+│   ├── workflow.svg                   # 6-step execution pipeline diagram
+│   └── stack-map.svg                  # Project-type to toolchain matrix
+├── scripts/
+│   └── slop-lint.mjs                  # Zero-dependency static anti-slop scanner
+├── examples/
+│   └── design-contract.md             # Worked 5-line design contract example
 ├── references/
 │   ├── anti-slop.md                   # Visual bans, U1–U7 copy rules, 9-pass refactor, hard floor
 │   ├── design-engineering.md          # Type, color, concentric radii, shadows, a11y, forms, perf
@@ -123,33 +151,19 @@ web-craft/
 │   ├── ui-stack-catalog.md            # 28 UI/chart/core packages + 21 credited skill repos
 │   ├── inspiration-and-assets.md      # 15 flow/gallery sites + 8 brand/asset sites + MCP index
 │   └── finish-gate.md                 # Viewport matrix, state coverage, delivery report template
-├── install.ps1                        # Windows installer (Antigravity/Claude/Cursor/Codex/project)
-├── install.sh                         # macOS/Linux installer
-├── README.md                          # English documentation
-├── README.tr.md                       # Turkish documentation
-└── LICENSE                            # MIT License
+├── .github/
+│   └── ISSUE_TEMPLATE/add-resource.yml
+├── install.ps1                        # Windows PowerShell installer
+├── install.sh                         # macOS/Linux Bash installer
+├── CONTRIBUTING.md
+├── CHANGELOG.md
+├── README.md
+├── README.tr.md
+└── LICENSE                            # MIT
 ```
 
 ---
 
-## 91 curated resources included
+## License & credits
 
-| Category | Count | Reference file |
-|---|---:|---|
-| UI libraries, charts, AI-agent kits & core tools | 28 | [references/ui-stack-catalog.md](./references/ui-stack-catalog.md) |
-| AI design skills & anti-slop repos (credits) | 21 | [references/ui-stack-catalog.md](./references/ui-stack-catalog.md) |
-| Motion, animation, 2D/3D, video & shader tools | 19 | [references/motion-and-3d.md](./references/motion-and-3d.md) |
-| Real-world inspiration, flows & curation sites | 15 | [references/inspiration-and-assets.md](./references/inspiration-and-assets.md) |
-| Section patterns, typography, logos, icons & backgrounds | 8 | [references/inspiration-and-assets.md](./references/inspiration-and-assets.md) |
-
-Paid/closed-source tools (`Kobra`, `Aceternity UI Pro`, `Mobbin Pro`, etc.) and live MCP servers are cataloged with pricing, licenses, and integration notes — they are not bundled inside this repo.
-
----
-
-## Credits & inspirations
-
-Rules in `references/` are distilled from open-source design-engineering projects including `pbakaus/impeccable`, `Leonxlnx/taste-skill`, `emilkowalski/skills`, `jakubkrehel/make-interfaces-feel-better`, `vercel-labs/web-interface-guidelines`, `Nutlope/hallmark`, `heydamir/unslop`, `miqdadbadjuber/anti-slop`, `felipebasurto/unslop-ui`, and `cathrynlavery/diagram-design`. Full links and licenses are listed in [references/ui-stack-catalog.md](./references/ui-stack-catalog.md).
-
-## License
-
-[MIT](./LICENSE).
+[MIT](./LICENSE). Design-engineering concepts synthesize ideas from `pbakaus/impeccable`, `Leonxlnx/taste-skill`, `emilkowalski/skills`, `jakubkrehel/make-interfaces-feel-better`, `vercel-labs/web-interface-guidelines`, `Nutlope/hallmark`, `heydamir/unslop`, `miqdadbadjuber/anti-slop`, `felipebasurto/unslop-ui`, and `cathrynlavery/diagram-design`.

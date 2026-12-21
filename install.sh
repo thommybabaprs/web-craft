@@ -24,10 +24,12 @@ case "$TARGET" in
 esac
 
 rm -rf "$DEST"
-mkdir -p "$DEST/references"
+mkdir -p "$DEST/references" "$DEST/scripts" "$DEST/examples"
 
 cp "$SCRIPT_DIR/SKILL.md" "$DEST/SKILL.md"
 cp -R "$SCRIPT_DIR/references/." "$DEST/references/"
+cp -R "$SCRIPT_DIR/scripts/." "$DEST/scripts/"
+cp -R "$SCRIPT_DIR/examples/." "$DEST/examples/"
 
 echo "Installed $SKILL_NAME to: $DEST"
 echo "Target mode: $TARGET"

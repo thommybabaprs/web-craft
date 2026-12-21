@@ -1,0 +1,45 @@
+name: Suggest a resource
+description: Propose a UI library, design skill, motion tool, or inspiration site for web-craft.
+title: "[Resource] "
+labels: ["resource"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Resource name
+      placeholder: e.g. EvilCharts
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Official URL or GitHub repo
+      placeholder: https://...
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - UI library / chart / core package
+        - AI design skill / anti-slop repo
+        - Motion / 2D / 3D / shader tool
+        - Inspiration / real-world flow gallery
+        - Brand / typography / icons / backgrounds
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License and pricing
+      placeholder: e.g. MIT (free) or Freemium ($199 lifetime)
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs in web-craft
+      placeholder: Briefly describe what specific problem it solves and when an agent should pick it.
+    validations:
+      required: true

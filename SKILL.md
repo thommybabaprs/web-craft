@@ -34,6 +34,8 @@ Before writing components, lock down five concrete facts from the user's domain 
 - **Typography pair:** at most two font families (one expressive display/heading face + one crisp body/UI face; optional mono for tabular data/code). Do not default blindly to Inter/Roboto/Arial for personality-driven sites.
 - **Structural rhythm:** choose a macro layout sequence tailored to the job (avoid repeating `centered hero -> 3 identical icon cards -> CTA -> footer` across projects).
 
+See a worked example in [examples/design-contract.md](./examples/design-contract.md).
+
 ### Step 2: Load only the references you need
 
 Read the relevant reference files on demand instead of guessing:
@@ -65,7 +67,13 @@ Never install heavy animation or 3D libraries just to fade in a card.
 
 ### Step 5: Run the anti-slop pass
 
-Review the generated markup and copy against [references/anti-slop.md](./references/anti-slop.md):
+1. Run the bundled static scanner on the source directory:
+
+```bash
+node ./scripts/slop-lint.mjs <src-dir>
+```
+
+2. Review the generated markup and copy against [references/anti-slop.md](./references/anti-slop.md):
 - Strip decorative eyebrow spam, `01 //` numbering on unordered items, redundant subtitles, botsplaining helper copy, and fake status dots/strings.
 - Replace generic purple/indigo glows, card-inside-card nesting, and uniform gray borders with intentional surface hierarchy and hairline contrast.
 - Audit animations: no `ease-in` on UI transitions, standard UI transitions under `300ms`, no `transition: all`, GPU-friendly properties (`transform`, `opacity`, `clip-path`).

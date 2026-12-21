@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 380" width="1120" height="380" fill="none">
+  <rect width="1120" height="380" rx="8" fill="#0A0A0C"/>
+  <rect x="0.5" y="0.5" width="1119" height="379" rx="7.5" stroke="#222228"/>
+
+  <!-- Header -->
+  <text x="40" y="38" fill="#9A9AA2" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" letter-spacing="0.12em">STACK SELECTION MATRIX  ·  PROJECT TYPE TO TOOLCHAIN</text>
+  <circle cx="1080" cy="34" r="3.5" fill="#FF4D1A"/>
+  <line x1="40" y1="54" x2="1080" y2="54" stroke="#1E1E24" stroke-width="1"/>
+
+  <!-- Column headers -->
+  <text x="56" y="80" fill="#6E6E77" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.1em">PROJECT TYPE</text>
+  <text x="296" y="80" fill="#6E6E77" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.1em">UI &amp; COMPONENTS</text>
+  <text x="580" y="80" fill="#6E6E77" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.1em">MOTION &amp; 3D</text>
+  <text x="844" y="80" fill="#6E6E77" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.1em">REFERENCES &amp; GATE</text>
+
+  <!-- Row 1: SaaS / Dashboard -->
+  <g transform="translate(40,94)">
+    <rect width="1040" height="54" rx="6" fill="#101014" stroke="#23232A"/>
+    <rect x="0" y="0" width="3" height="54" rx="1.5" fill="#FF4D1A"/>
+    <text x="16" y="24" fill="#F4F4F0" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600">SaaS / Dashboard</text>
+    <text x="16" y="42" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">mode: Operate</text>
+    <text x="256" y="31" fill="#D4D4D8" font-family="Inter, -apple-system, sans-serif" font-size="12">shadcn/ui · Radix · Recharts · EvilCharts</text>
+    <text x="540" y="31" fill="#A1A1AA" font-family="Inter, -apple-system, sans-serif" font-size="12">transitions.dev · ola · Sonner</text>
+    <text x="804" y="31" fill="#A1A1AA" font-family="Inter, -apple-system, sans-serif" font-size="12">Mobbin · Refero · slop-lint</text>
+  </g>
+
+  <!-- Row 2: AI Agent Product -->
+  <g transform="translate(40,158)">
+    <rect width="1040" height="54" rx="6" fill="#101014" stroke="#23232A"/>
+    <rect x="0" y="0" width="3" height="54" rx="1.5" fill="#E4E4E7" fill-opacity="0.55"/>
+    <text x="16" y="24" fill="#F4F4F0" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600">AI Agent Interface</text>
+    <text x="16" y="42" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">mode: Operate</text>
+    <text x="256" y="31" fill="#D4D4D8" font-family="Inter, -apple-system, sans-serif" font-size="12">affectUI · BoardUI · Kobra · dnd-kit</text>
+    <text x="540" y="31" fill="#A1A1AA" font-family="Inter, -apple-system, sans-serif" font-size="12">Motion Primitives · Animate UI</text>
+    <text x="804" y="31" fill="#A1A1AA" font-family="Inter, -apple-system, sans-serif" font-size="12">on.design · thinkui · U1–U7</text>
+  </g>
+
+  <!-- Row 3: Landing / Launch -->
+  <g transform="translate(40,222)">
+    <rect width="1040" height="54" rx="6" fill="#101014" stroke="#23232A"/>
+    <rect x="0" y="0" width="3" height="54" rx="1.5" fill="#E4E4E7" fill-opacity="0.35"/>
+    <text x="16" y="24" fill="#F4F4F0" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600">Landing / Launch Page</text>
+    <text x="16" y="42" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">mode: Persuade</text>
+    <text x="256" y="31" fill="#D4D4D8" font-family="Inter, -apple-system, sans-serif" font-size="12">Magic UI · Cult UI · React Bits · Aceternity</text>
+    <text x="540" y="31" fill="#A1A1AA" font-family="Inter, -apple-system, sans-serif" font-size="12">Motion · Scrolltide Shaders · Remotion</text>
+    <text x="804" y="31" fill="#A1A1AA" font-family="Inter, -apple-system, sans-serif" font-size="12">navbar/cta/footer · Landingfolio</text>
+  </g>
+
+  <!-- Row 4: Creative / 3D / Video -->
+  <g transform="translate(40,286)">
+    <rect width="1040" height="54" rx="6" fill="#101014" stroke="#23232A"/>
+    <rect x="0" y="0" width="3" height="54" rx="1.5" fill="#E4E4E7" fill-opacity="0.2"/>
+    <text x="16" y="24" fill="#F4F4F0" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600">Portfolio / 3D / Video</text>
+    <text x="16" y="42" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">mode: Experience</text>
+    <text x="256" y="31" fill="#D4D4D8" font-family="Inter, -apple-system, sans-serif" font-size="12">Arc UI · Bencho · Neat Icons · Backgrounds</text>
+    <text x="540" y="31" fill="#A1A1AA" font-family="Inter, -apple-system, sans-serif" font-size="12">Anime v4 · LUME · Konva · Lottie · Manim</text>
+    <text x="804" y="31" fill="#A1A1AA" font-family="Inter, -apple-system, sans-serif" font-size="12">recent.design · 60fps · Playwright</text>
+  </g>
+
+  <!-- Footer legend -->
+  <text x="40" y="362" fill="#63636B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">ZERO BLOAT: LOAD ONLY THE TIER YOUR PROJECT ACTUALLY NEEDS  ·  VERIFY WITH PLAYWRIGHT + SCRIPTS/SLOP-LINT.MJS</text>
+</svg>
