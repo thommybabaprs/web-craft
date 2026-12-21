@@ -10,9 +10,9 @@
   <a href="https://github.com/thommybabaprs/web-craft/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/thommybabaprs/web-craft/validate.yml?branch=main&style=flat-square&label=CI&labelColor=0A0A0C&color=22C55E" alt="CI Status" /></a>
   <a href="https://www.npmjs.com/package/web-craft-skill"><img src="https://img.shields.io/npm/v/web-craft-skill?style=flat-square&label=npm&labelColor=0A0A0C&color=CB3837" alt="npm version" /></a>
   <a href="https://thommybabaprs.github.io/web-craft/"><img src="https://img.shields.io/badge/live%20demo-GitHub%20Pages-FF4D1A?style=flat-square&labelColor=0A0A0C" alt="Live Demo" /></a>
-  <a href="https://github.com/thommybabaprs/web-craft/releases"><img src="https://img.shields.io/badge/release-v1.4.0-F4F4F0?style=flat-square&labelColor=0A0A0C" alt="Release v1.4.0" /></a>
+  <a href="https://github.com/thommybabaprs/web-craft/releases"><img src="https://img.shields.io/badge/release-v1.5.0-F4F4F0?style=flat-square&labelColor=0A0A0C" alt="Release v1.5.0" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-111115?style=flat-square&labelColor=0A0A0C" alt="MIT License" /></a>
-  <img src="https://img.shields.io/badge/resources-91%20curated-111115?style=flat-square&labelColor=0A0A0C" alt="91 curated resources" />
+  <img src="https://img.shields.io/badge/resources-139%20curated-111115?style=flat-square&labelColor=0A0A0C" alt="139 curated resources" />
   <img src="https://img.shields.io/badge/slop--lint-PASS-22C55E?style=flat-square&labelColor=0A0A0C" alt="slop-lint pass" />
 </p>
 
@@ -125,17 +125,18 @@ Checks: `MOTION-01`–`04` (`ease-in`, `transition: all`, `>=500ms`, `prefers-re
 
 ---
 
-## 91 curated resources
+## 139 curated resources
 
 Browse, search, filter by category/pricing/MCP on the [live explorer](https://thommybabaprs.github.io/web-craft/#catalog), or read the markdown references directly:
 
 | Category | Count | Reference |
 |---|---:|---|
-| UI libraries, charts, AI-agent kits & core tools | 28 | [references/ui-stack-catalog.md](./references/ui-stack-catalog.md) |
+| UI libraries, primitives, charts, AI-agent kits & core tools | 40 | [references/ui-stack-catalog.md](./references/ui-stack-catalog.md) |
 | AI design skills & anti-slop repos (credits) | 21 | [references/ui-stack-catalog.md](./references/ui-stack-catalog.md) |
-| Motion, 2D/3D, video & shader tools | 19 | [references/motion-and-3d.md](./references/motion-and-3d.md) |
+| Aesthetic styles (`glassmorphism`, `claymorphism`, `neobrutalism`, etc.) & `DESIGN.md` hubs | 11 | [references/aesthetic-styles.md](./references/aesthetic-styles.md) |
+| Motion, smooth scroll, 2D/3D, video & shader tools | 27 | [references/motion-and-3d.md](./references/motion-and-3d.md) |
 | Real-world inspiration, flows & curation sites | 15 | [references/inspiration-and-assets.md](./references/inspiration-and-assets.md) |
-| Section patterns, typography, logos, icons & backgrounds | 8 | [references/inspiration-and-assets.md](./references/inspiration-and-assets.md) |
+| Section patterns, fonts, icons, color systems & CSS generators | 25 | [references/inspiration-and-assets.md](./references/inspiration-and-assets.md) |
 
 ---
 

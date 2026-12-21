@@ -1,7 +1,7 @@
 {
   "name": "web-craft-skill",
-  "version": "1.4.0",
-  "description": "Modular design-engineering skill for Antigravity, Claude Code, Cursor, and Codex with zero-dependency slop-lint scanner and 91 curated resources.",
+  "version": "1.5.0",
+  "description": "Modular design-engineering skill for Antigravity, Claude Code, Cursor, and Codex with zero-dependency slop-lint scanner and 139 curated resources.",
   "type": "module",
   "license": "MIT",
   "author": "Thommy <200362362+thommybabaprs@users.noreply.github.com>",

@@ -59,6 +59,7 @@ See a worked example in [examples/design-contract.md](./examples/design-contract
 
 Read the guides needed for the task:
 
+- Named aesthetics (`glassmorphism`, `liquid glass`, `claymorphism`, `neumorphism`, `neobrutalism`, `Swiss/editorial`, `bento`) & `DESIGN.md` hubs: [references/aesthetic-styles.md](./references/aesthetic-styles.md)
 - Anti-slop bans, `U1`–`U7` copy audit, and 9-pass refactor: [references/anti-slop.md](./references/anti-slop.md)
 - Desktop apps, dashboards, Settings modals, empty states, status truthfulness, and leaked-internals ban: [references/app-and-modal-patterns.md](./references/app-and-modal-patterns.md)
 - Typography, color, concentric radii, layered shadows, `a11y`, forms, hydration, and perf: [references/design-engineering.md](./references/design-engineering.md)

@@ -22,7 +22,7 @@ Use these references when researching layout patterns, flows, typography, placeh
 | **Wonderlist** | [wonderlist.design](https://wonderlist.design) | 100+ Figma website concepts, 1,100+ pages (export to Framer/Webflow) | Check site | — |
 | **Shotreel** | [shotreel.app](https://shotreel.app) | Client-side converter turning screenshots into 3D looping showcase videos | Free (720p) / Pro ~\$15/mo or ~\$149 lifetime | — |
 
-## 2. Section patterns, brand, typography, icons & backgrounds (8 resources)
+## 2. Section patterns, typography, icons, color & aesthetic generators (25 resources)
 
 | Resource | URL | What it provides | Pricing / License |
 |---|---|---|---|
@@ -34,6 +34,24 @@ Use these references when researching layout patterns, flows, typography, placeh
 | **Iconly Design** | [iconly.design](https://www.iconly.design) | Real app/game/web icon inspiration gallery (not `iconly.ai` packs) | Free reference (copyright belongs to app owners) |
 | **Neat Icons** | [neaticons.com](https://www.neaticons.com) (`neaticons.pro`) | Static & animated icons (React, Next.js, HTML, SVG, Figma, CLI/MCP) | 1,200+ free SVGs / Pro ~\$49 one-time |
 | **Backgrounds Supply** | [backgrounds.supply](https://backgrounds.supply) | Hand-crafted gradients, 4K/6K textures, loops, Midjourney prompts | Free packs (commercial, no attribution) / Lifetime ~\$49 |
+
+| **Geist Font** | [github.com/vercel/geist-font](https://github.com/vercel/geist-font) | Vercel's open-source Geist Sans, Mono, Serif & Pixel families | SIL OFL (free) |
+| **Fontsource** | [github.com/fontsource/fontsource](https://github.com/fontsource/fontsource) | Self-hosted open-source fonts packaged on npm (zero external CDN requests) | MIT / font OFL |
+| **Fontshare** | [fontshare.com](https://www.fontshare.com) | Indian Type Foundry free-for-commercial-use retail-grade font families | Free commercial |
+| **UNCUT** | [uncut.wtf](https://uncut.wtf) | Curated catalog of contemporary open-source display & UI typefaces | Free (varies per font) |
+| **Velvetyne** | [velvetyne.fr](https://velvetyne.fr) | Libre experimental and variable display font foundry hosted on GitHub | Libre / SIL OFL |
+| **Phosphor Icons** | [github.com/phosphor-icons/core](https://github.com/phosphor-icons/core) | Flexible icon family with 6 weights (Thin -> Fill / Duotone) | MIT (free) |
+| **Tabler Icons** | [github.com/tabler/tabler-icons](https://github.com/tabler/tabler-icons) | 7,000+ crisp 24x24 2px-stroke SVG icons across frameworks | MIT (free) |
+| **Iconify** | [github.com/iconify/iconify](https://github.com/iconify/iconify) | Unified framework accessing 200+ icon sets (300,000+ icons) on demand | MIT (free) |
+| **svgl** | [github.com/pheralb/svgl](https://github.com/pheralb/svgl) | Curated, optimized SVG brand logos library & API | MIT (free) |
+| **Radix Colors** | [github.com/radix-ui/colors](https://github.com/radix-ui/colors) | Perceptually balanced accessible light/dark color scales | MIT (free) |
+| **okcolor** | [github.com/dokozero/okcolor](https://github.com/dokozero/okcolor) | Open-source Culori / OKLCH / APCA contrast palette picker | Open source |
+| **ui.glass** | [ui.glass](https://ui.glass) | Interactive frosted glassmorphism CSS generator | Free web tool |
+| **neumorphism.io** | [neumorphism.io](https://neumorphism.io) | Soft UI dual-shadow CSS generator | Free web tool |
+| **clay.css** | [claymorphism topic](https://github.com/topics/claymorphism) | Lightweight CSS utility style for puffy 3D claymorphism elements | Open source |
+| **meshgradient.com** | [meshgradient.com](https://meshgradient.com) | Multi-stop organic mesh gradient generator & exporter | Free / paid tiers |
+| **fffuel** | [fffuel.co](https://www.fffuel.co) | Suite of generative SVG/CSS waves, blobs, noise grain & fluid patterns | Free web tools |
+| **Haikei** | [haikei.app](https://haikei.app) | Generative SVG backgrounds, layered waves, grids & blobs | Free web tool |
 
 ## 3. MCP-ready design sources (quick index)
 

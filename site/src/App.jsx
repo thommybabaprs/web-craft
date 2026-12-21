@@ -121,7 +121,7 @@ const SAMPLE_CLEAN = [
   "<MotionConfig reducedMotion=\"user\">{children}</MotionConfig>",
 ].join("\n");
 
-const CATEGORIES = ["all", "UI & Core", "Design Skills", "Motion & 3D", "Inspiration", "Patterns & Assets"];
+const CATEGORIES = ["all", "UI & Core", "Design Skills", "Styles & DESIGN.md", "Motion & 3D", "Inspiration", "Patterns & Assets"];
 
 function runLint(source) {
   const lines = source.split(/\r?\n/);
@@ -249,7 +249,7 @@ export default function App() {
             <a href="#compare">Compare</a>
             <a href="#pipeline">Workflow</a>
             <a href="#playground">slop-lint</a>
-            <a href="#catalog">91 Resources</a>
+            <a href="#catalog">139 Resources</a>
           </nav>
 
           <div className="nav-actions">
@@ -286,7 +286,7 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT }}
             >
-              One modular design-engineering skill for Antigravity, Claude Code, Cursor, and Codex. Combines anti-slop rules, concentric geometry, scroll choreography, and a zero-dependency linter with 91 curated resources.
+              One modular design-engineering skill for Antigravity, Claude Code, Cursor, and Codex. Combines anti-slop rules, named aesthetic styles, scroll choreography, and a zero-dependency linter with 139 curated resources.
             </motion.p>
 
             <motion.div
@@ -295,7 +295,7 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.14, ease: EASE_OUT }}
             >
-              <a href="#catalog" className="btn btn-primary">Explore 91 resources</a>
+              <a href="#catalog" className="btn btn-primary">Explore 139 resources</a>
               <a href="#playground" className="btn btn-glass">Try live slop-lint</a>
             </motion.div>
 
@@ -372,9 +372,9 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.28, ease: EASE_OUT }}
             >
-              <div className="metric-item"><span className="metric-val">91</span><span className="metric-label">sources</span></div>
+              <div className="metric-item"><span className="metric-val">139</span><span className="metric-label">sources</span></div>
               <div className="metric-item"><span className="metric-val">16</span><span className="metric-label">lint rules</span></div>
-              <div className="metric-item"><span className="metric-val">React + Motion</span><span className="metric-label">v1.4.0</span></div>
+              <div className="metric-item"><span className="metric-val">React + Motion</span><span className="metric-label">v1.5.0</span></div>
               <div className="metric-item"><span className="metric-val">MIT</span><span className="metric-label">open</span></div>
             </motion.div>
           </div>
@@ -687,7 +687,7 @@ export default function App() {
               viewport={VIEWPORT}
               transition={{ duration: 0.45, ease: EASE_OUT }}
             >
-              <h2 className="section-title">91 curated resources</h2>
+              <h2 className="section-title">139 curated resources</h2>
               <p className="section-desc">
                 Search UI libraries, AI design skills, motion/3D engines, inspiration galleries, and brand assets indexed in the skill.
               </p>
@@ -712,7 +712,7 @@ export default function App() {
                         transition={{ type: "spring", stiffness: 420, damping: 32 }}
                       />
                     )}
-                    <span className="tab-label">{cat === "all" ? "All (91)" : cat}</span>
+                    <span className="tab-label">{cat === "all" ? `All (${RESOURCES.length})` : cat}</span>
                   </button>
                 );
               })}

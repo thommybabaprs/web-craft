@@ -35,6 +35,22 @@ Complete matrix of the 28 UI component, chart, design, and testing tools.
 | **Cult UI** | [cult-ui.com](https://cult-ui.com) / [nolly-studio/cult-ui](https://github.com/nolly-studio/cult-ui) | React, Next.js, Tailwind, Motion, shadcn CLI | MIT (free; 150+ blocks) | Marketing blocks, dynamic islands, AI SDK templates |
 | **Animate UI** | [animate-ui.com](https://animate-ui.com) / [imskyleen/animate-ui](https://github.com/imskyleen/animate-ui) | Drop-in animated Radix/Base UI/React Aria, `npx @animate-ui/cli@latest animate all` | Free (**MIT + Commons Clause** — no competing UI kit resale) | Animating existing `shadcn/ui` projects |
 | **HorizonX** | [horizonx.so](https://horizonx.so) | Figma, React, Tailwind, HTML/Svelte, WebGL/Three.js + MCP | Commercial / paid | Full design+code kits, ASCII/dither tools, mockups |
+| **assistant-ui** | [github.com/assistant-ui/assistant-ui](https://github.com/assistant-ui/assistant-ui) | React/TypeScript AI chat UX, streaming & tool calls | MIT (free) | Production ChatGPT-grade AI chat interfaces |
+| **prompt-kit** | [github.com/ibelick/prompt-kit](https://github.com/ibelick/prompt-kit) | Customizable React blocks for AI apps (`shadcn` compatible) | MIT (free) | Clean prompt composers, reasoning & message cards |
+| **cmdk** | [github.com/dip/cmdk](https://github.com/dip/cmdk) | Fast, unstyled `Cmd+K` command menu primitive for React | MIT (free) | Desktop apps, IDEs, SaaS command palettes |
+| **Vaul** | [github.com/emilkowalski/vaul](https://github.com/emilkowalski/vaul) | Tactile, swipe-dismissible React drawer primitive | MIT (free) | Mobile sheets, compact sidebars & drawers |
+| **NumberFlow** | [github.com/barvian/number-flow](https://github.com/barvian/number-flow) | Animated rolling number component (React, Vue, Svelte, JS) | MIT (free) | Smooth KPI counters, pricing toggles & timers |
+| **Base UI** | [github.com/mui/base-ui](https://github.com/mui/base-ui) | Unstyled accessible primitives (from Radix/Floating UI/MUI teams) | MIT (free) | Custom Switch, Select, Dialog & Menu systems |
+| **React Spectrum / Aria** | [github.com/adobe/react-spectrum](https://github.com/adobe/react-spectrum) | Adobe's accessible hooks & adaptive component ecosystem | Apache-2.0 | Complex accessible desktop/enterprise widgets |
+| **Coss UI (ex-Origin UI)** | [github.com/cosscom/coss](https://github.com/cosscom/coss) | Base UI + Tailwind copy-paste design system (`@coss`) | MIT (free) | Crisp form controls, Settings rows & app chrome |
+| **Kokonut UI** | [github.com/kokonut-labs/kokonutui](https://github.com/kokonut-labs/kokonutui) | 100+ Tailwind + Motion AI/card/input components (`@kokonutui`) | MIT (free) | AI prompt inputs, interactive cards & buttons |
+| **HextaUI** | [github.com/preetsuthar17/hextaui](https://github.com/preetsuthar17/hextaui) | Base UI + shadcn registry (`@hextaui`) with hard states built in | MIT (free) | Apps needing loading/empty/error states out of the box |
+| **Tailark** | [tailark.com](https://tailark.com) | Production marketing blocks & section registry for `shadcn/ui` | Check site | Fast landing-page assembly with crisp rhythm |
+| **Skiper UI** | [skiper-ui.com](https://skiper-ui.com) | Uncommon animated React micro-interaction registry (`@skiper-ui`) | Freemium | Standout motion components & creative heroes |
+| **Neobrutalism Components** | [github.com/ekmas/neobrutalism-components](https://github.com/ekmas/neobrutalism-components) / [neobrutalism.dev](https://www.neobrutalism.dev/) | `shadcn/ui` + Tailwind Neobrutalism component collection | MIT (free) | Bold high-contrast indie & creator products |
+| **Liquid Glass Library** | [github.com/ObaidQatan/liquid-glass-component-library](https://github.com/ObaidQatan/liquid-glass-component-library) | React, Tailwind, SVG refraction & Motion liquid glass | Open source | Refractive macOS/visionOS-inspired focal UI |
+| **Glasio UI** | [github.com/KhushangSingh/Glasio-UI](https://github.com/KhushangSingh/Glasio-UI) | Copy-paste Next/React/Tailwind/Motion glassmorphism kit | Open source | Lightweight frosted glass cards & overlays |
+| **Lumen UI** | [github.com/lorelum/lumen-ui](https://github.com/lorelum/lumen-ui) | Optical glass React UI built on Base UI & Tailwind | Open source | Refined optical dark/light glass workbenches |
 
 ## 3. Design, prototyping, documentation, testing & meta-registry
 
@@ -70,3 +86,10 @@ The rules synthesized in `web-craft` draw inspiration and concepts from these op
 - **anti-slop** — [github.com/miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) (MIT)
 - **unslop-ui** — [github.com/felipebasurto/unslop-ui](https://github.com/felipebasurto/unslop-ui) (MIT)
 - **lounchpad.com** — [lounchpad.com](https://lounchpad.com) (commercial platform / `skill.lounchpad.com`)
+- **VoltAgent/awesome-design-md** — [github.com/VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (curated brand `DESIGN.md` files: Linear, Stripe, Vercel, Raycast, Notion + HTML previews)
+- **VoltAgent/awesome-claude-design** — [github.com/VoltAgent/awesome-claude-design](https://github.com/VoltAgent/awesome-claude-design) (ready-to-use `DESIGN.md` packs for agents)
+- **bergside/awesome-design-skills** — [github.com/bergside/awesome-design-skills](https://github.com/bergside/awesome-design-skills) (aesthetic-named `DESIGN.md` / `SKILL.md`: glassmorphism, editorial, Swiss, brutalist)
+- **typeui.sh** — [typeui.sh](https://typeui.sh) (installable `.claude/skills/SKILL.md` aesthetic packs)
+- **awesome-shadcn-ui** — [github.com/birobirobiro/awesome-shadcn-ui](https://github.com/birobirobiro/awesome-shadcn-ui) (largest `shadcn/ui` ecosystem index)
+- **awesome-design-systems** — [github.com/alexpate/awesome-design-systems](https://github.com/alexpate/awesome-design-systems) (curated real-world design systems)
+- **awesome-design** — [github.com/gztchan/awesome-design](https://github.com/gztchan/awesome-design) (broad UI/UX tools & resources directory)

@@ -17,6 +17,8 @@
 | AI coding desktop app, agent workspace, or IDE chrome | [flohoeller/affectui](https://github.com/flohoeller/affectui) & [Leonxlnx/tastecode](https://github.com/Leonxlnx/tastecode) | Component source files (`.tsx`) and UI layout screenshots | Agent trees, tool call rows, trace waterfalls, composer geometry, workspace chrome |
 | 3D, shaders, WebGL, or rendered film | [Leonxlnx/cook](https://github.com/Leonxlnx/cook) & [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic) | `SKILL.md` and comparison scripts | Long visual iteration loop and side-by-side frame diffing |
 | Editorial SVG/HTML architecture diagrams | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | `SKILL.md` and style files | 4px grid, 1px rules, max 10px radius, zero shadow bloat |
+| Brand-caliber `DESIGN.md` systems (Linear, Stripe, Vercel, Raycast, Notion) | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) & [VoltAgent/awesome-claude-design](https://github.com/VoltAgent/awesome-claude-design) | Matching brand's `DESIGN.md` + `preview*.html` | Real luminance ladder, hairline opacity, radius scale, type hierarchy |
+| Named aesthetic packs (glassmorphism, claymorphism, editorial, brutalist, Swiss) | [bergside/awesome-design-skills](https://github.com/bergside/awesome-design-skills) & [typeui.sh](https://typeui.sh) | Matching style `SKILL.md` / `DESIGN.md` | Surface blur/shadow rules, contrast floors, style-specific components |
 
 > If direct GitHub access is blocked or unavailable in your environment, state that explicitly in your plan/report — do not pretend you read upstream files you could not open.
 

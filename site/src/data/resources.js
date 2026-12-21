@@ -1,4 +1,4 @@
-﻿// Complete 91-resource index for web-craft GitHub Pages explorer.
+﻿// Complete 139-resource index for web-craft GitHub Pages explorer.
 export const RESOURCES = [
   // --- 1. UI libraries, charts & core tools (28) ---
   { name: "shadcn/ui", url: "https://ui.shadcn.com", category: "UI & Core", pricing: "Free", license: "MIT", mcp: false, desc: "Copy-in accessible React component registry built on Tailwind and Radix UI." },
@@ -99,6 +99,59 @@ export const RESOURCES = [
   { name: "LogoToUse", url: "https://www.logotouse.com", category: "Patterns & Assets", pricing: "Freemium", license: "Pro from $5/mo", mcp: false, desc: "135+ fictional placeholder logos in SVG, Figma, and dark/light variants." },
   { name: "Iconly Design", url: "https://www.iconly.design", category: "Patterns & Assets", pricing: "Free", license: "Reference", mcp: false, desc: "Real mobile app, game, and web app icon inspiration gallery." },
   { name: "Neat Icons", url: "https://www.neaticons.com", category: "Patterns & Assets", pricing: "Freemium", license: "1.2k free / ~$49", mcp: true, desc: "Static and animated icons for React, Next.js, SVG, Figma, and CLI/MCP." },
-  { name: "Backgrounds Supply", url: "https://www.backgrounds.supply", category: "Patterns & Assets", pricing: "Freemium", license: "Free / ~$49 life", mcp: false, desc: "Hand-crafted gradients, 4K/6K textures, loops, and Midjourney prompts." }
+  { name: "Backgrounds Supply", url: "https://www.backgrounds.supply", category: "Patterns & Assets", pricing: "Freemium", license: "Free / ~$49 life", mcp: false, desc: "Hand-crafted gradients, 4K/6K textures, loops, and Midjourney prompts." },
+
+  // --- 6. v1.5.0 additions: UI primitives, AI blocks, Styles/DESIGN.md, Motion, Fonts, Icons & Colors (48) ---
+  { name: "assistant-ui", url: "https://github.com/assistant-ui/assistant-ui", category: "UI & Core", pricing: "Free", license: "MIT", mcp: false, desc: "React/TypeScript AI chat UX with streaming and tool-call rendering." },
+  { name: "prompt-kit", url: "https://github.com/ibelick/prompt-kit", category: "UI & Core", pricing: "Free", license: "MIT", mcp: false, desc: "Customizable shadcn-compatible React building blocks for AI interfaces." },
+  { name: "cmdk", url: "https://github.com/dip/cmdk", category: "UI & Core", pricing: "Free", license: "MIT", mcp: false, desc: "Fast, unstyled Cmd+K command menu primitive for React apps." },
+  { name: "Vaul", url: "https://github.com/emilkowalski/vaul", category: "UI & Core", pricing: "Free", license: "MIT", mcp: false, desc: "Tactile, swipe-dismissible React drawer and sheet primitive." },
+  { name: "NumberFlow", url: "https://github.com/barvian/number-flow", category: "UI & Core", pricing: "Free", license: "MIT", mcp: false, desc: "Smooth animated rolling number component for React, Vue, Svelte, and JS." },
+  { name: "Base UI", url: "https://github.com/mui/base-ui", category: "UI & Core", pricing: "Free", license: "MIT", mcp: false, desc: "Unstyled accessible primitives from the Radix, Floating UI, and MUI teams." },
+  { name: "React Spectrum / Aria", url: "https://github.com/adobe/react-spectrum", category: "UI & Core", pricing: "Free", license: "Apache-2.0", mcp: false, desc: "Adobe's accessible hooks and adaptive UI component ecosystem." },
+  { name: "Coss UI (ex-Origin UI)", url: "https://github.com/cosscom/coss", category: "UI & Core", pricing: "Free", license: "MIT", mcp: false, desc: "Base UI + Tailwind copy-paste design system and form/Settings controls (@coss)." },
+  { name: "Kokonut UI", url: "https://github.com/kokonut-labs/kokonutui", category: "UI & Core", pricing: "Free", license: "MIT", mcp: false, desc: "100+ Tailwind + Motion AI, card, input, and button components (@kokonutui)." },
+  { name: "HextaUI", url: "https://github.com/preetsuthar17/hextaui", category: "UI & Core", pricing: "Free", license: "MIT", mcp: false, desc: "Base UI + shadcn registry handling loading, error, and empty states (@hextaui)." },
+  { name: "Tailark", url: "https://tailark.com", category: "UI & Core", pricing: "Freemium", license: "Check site", mcp: false, desc: "Production marketing blocks and landing-page sections for shadcn/ui." },
+  { name: "Skiper UI", url: "https://skiper-ui.com", category: "UI & Core", pricing: "Freemium", license: "Check site", mcp: false, desc: "Uncommon animated React micro-interaction registry (@skiper-ui)." },
+
+  { name: "awesome-design-md", url: "https://github.com/VoltAgent/awesome-design-md", category: "Styles & DESIGN.md", pricing: "Free", license: "MIT", mcp: false, desc: "Brand DESIGN.md files (Linear, Stripe, Vercel, Raycast, Notion) with HTML previews." },
+  { name: "awesome-claude-design", url: "https://github.com/VoltAgent/awesome-claude-design", category: "Styles & DESIGN.md", pricing: "Free", license: "Open source", mcp: false, desc: "Ready-to-use DESIGN.md inspirations structured for AI coding agents." },
+  { name: "awesome-design-skills", url: "https://github.com/bergside/awesome-design-skills", category: "Styles & DESIGN.md", pricing: "Free", license: "Open source", mcp: false, desc: "Aesthetic-named DESIGN.md / SKILL.md packs (glassmorphism, Swiss, editorial, brutalist)." },
+  { name: "typeui.sh", url: "https://typeui.sh", category: "Styles & DESIGN.md", pricing: "Free", license: "Open source", mcp: false, desc: "Installable SKILL.md aesthetic style packs with blur and accessibility rules." },
+  { name: "awesome-shadcn-ui", url: "https://github.com/birobirobiro/awesome-shadcn-ui", category: "Styles & DESIGN.md", pricing: "Free", license: "CC0", mcp: false, desc: "Curated directory of shadcn/ui templates, registries, and tools." },
+  { name: "awesome-design-systems", url: "https://github.com/alexpate/awesome-design-systems", category: "Styles & DESIGN.md", pricing: "Free", license: "Open source", mcp: false, desc: "Curated index of real-world production design systems and pattern libraries." },
+  { name: "awesome-design", url: "https://github.com/gztchan/awesome-design", category: "Styles & DESIGN.md", pricing: "Free", license: "Open source", mcp: false, desc: "Broad UI/UX design tools, typography, and inspiration directory." },
+  { name: "Neobrutalism Components", url: "https://github.com/ekmas/neobrutalism-components", category: "Styles & DESIGN.md", pricing: "Free", license: "MIT", mcp: false, desc: "shadcn/ui + Tailwind neobrutalist components with bold borders and offset shadows." },
+  { name: "Liquid Glass Library", url: "https://github.com/ObaidQatan/liquid-glass-component-library", category: "Styles & DESIGN.md", pricing: "Free", license: "Open source", mcp: false, desc: "React + Tailwind + SVG refraction + Motion Apple-inspired liquid glass UI." },
+  { name: "Glasio UI", url: "https://github.com/KhushangSingh/Glasio-UI", category: "Styles & DESIGN.md", pricing: "Free", license: "Open source", mcp: false, desc: "Copy-paste Next/React/Tailwind/Motion glassmorphism component library." },
+  { name: "Lumen UI", url: "https://github.com/lorelum/lumen-ui", category: "Styles & DESIGN.md", pricing: "Free", license: "Open source", mcp: false, desc: "Optical glass React UI library built on Base UI and Tailwind CSS." },
+
+  { name: "Lenis", url: "https://github.com/darkroomengineering/lenis", category: "Motion & 3D", pricing: "Free", license: "MIT", mcp: false, desc: "Normalized smooth scroll loop exposing velocity and progress to animations/WebGL." },
+  { name: "Satus", url: "https://github.com/darkroomengineering/satus", category: "Motion & 3D", pricing: "Free", license: "MIT", mcp: false, desc: "High-motion Next.js App Router starter by Darkroom Engineering." },
+  { name: "AutoAnimate", url: "https://github.com/formkit/auto-animate", category: "Motion & 3D", pricing: "Free", license: "MIT", mcp: false, desc: "Zero-config drop-in list and layout animation utility for React/Vue/Svelte/Solid." },
+  { name: "GSAP", url: "https://github.com/greensock/GSAP", category: "Motion & 3D", pricing: "Free", license: "Standard free", mcp: false, desc: "Industry-standard JS timeline and ScrollTrigger animation platform." },
+  { name: "Theatre.js", url: "https://github.com/theatre-js/theatre", category: "Motion & 3D", pricing: "Free", license: "Apache-2.0", mcp: false, desc: "Visual keyframe timeline editor integrated with React Three Fiber (@theatre/r3f)." },
+  { name: "Rive Web Runtime", url: "https://github.com/rive-app/rive-wasm", category: "Motion & 3D", pricing: "Free", license: "MIT runtime", mcp: false, desc: "Interactive state-machine 2D/3D vector animation runtime (JS/WASM)." },
+  { name: "Paper Shaders", url: "https://github.com/paper-design/shaders", category: "Motion & 3D", pricing: "Free", license: "Apache-2.0", mcp: false, desc: "Zero-dependency HTML canvas and React background/texture shaders." },
+  { name: "drei (pmndrs)", url: "https://github.com/pmndrs/drei", category: "Motion & 3D", pricing: "Free", license: "MIT", mcp: false, desc: "Cameras, controls, shaders, and helpers for @react-three/fiber scenes." },
+
+  { name: "Geist Font", url: "https://github.com/vercel/geist-font", category: "Patterns & Assets", pricing: "Free", license: "SIL OFL", mcp: false, desc: "Vercel's open-source Geist Sans, Mono, Serif, and Pixel type family." },
+  { name: "Fontsource", url: "https://github.com/fontsource/fontsource", category: "Patterns & Assets", pricing: "Free", license: "MIT / OFL", mcp: false, desc: "Self-hosted open-source font packages via npm with zero external CDN requests." },
+  { name: "Fontshare", url: "https://www.fontshare.com", category: "Patterns & Assets", pricing: "Free", license: "Free commercial", mcp: false, desc: "Indian Type Foundry retail-grade font families free for commercial use." },
+  { name: "UNCUT", url: "https://uncut.wtf", category: "Patterns & Assets", pricing: "Free", license: "Varies per font", mcp: false, desc: "Curated contemporary open-source display and UI typeface catalog." },
+  { name: "Velvetyne", url: "https://velvetyne.fr", category: "Patterns & Assets", pricing: "Free", license: "Libre / OFL", mcp: false, desc: "French libre experimental and variable display font foundry on GitHub." },
+  { name: "Phosphor Icons", url: "https://github.com/phosphor-icons/core", category: "Patterns & Assets", pricing: "Free", license: "MIT", mcp: false, desc: "Flexible icon family with 6 weights (Thin through Fill and Duotone)." },
+  { name: "Tabler Icons", url: "https://github.com/tabler/tabler-icons", category: "Patterns & Assets", pricing: "Free", license: "MIT", mcp: false, desc: "7,000+ crisp 24×24 2px-stroke SVG icons across web frameworks." },
+  { name: "Iconify", url: "https://github.com/iconify/iconify", category: "Patterns & Assets", pricing: "Free", license: "MIT", mcp: false, desc: "Unified framework accessing 200+ icon sets (300,000+ icons) on demand." },
+  { name: "svgl", url: "https://github.com/pheralb/svgl", category: "Patterns & Assets", pricing: "Free", license: "MIT", mcp: false, desc: "Curated optimized SVG brand logos library and API." },
+  { name: "Radix Colors", url: "https://github.com/radix-ui/colors", category: "Patterns & Assets", pricing: "Free", license: "MIT", mcp: false, desc: "Perceptually balanced accessible light and dark theme color scales." },
+  { name: "okcolor", url: "https://github.com/dokozero/okcolor", category: "Patterns & Assets", pricing: "Free", license: "Open source", mcp: false, desc: "Open-source Culori / OKLCH / APCA contrast palette picker." },
+  { name: "ui.glass", url: "https://ui.glass", category: "Patterns & Assets", pricing: "Free", license: "Web tool", mcp: false, desc: "Interactive frosted glassmorphism CSS generator." },
+  { name: "neumorphism.io", url: "https://neumorphism.io", category: "Patterns & Assets", pricing: "Free", license: "Web tool", mcp: false, desc: "Soft UI dual-shadow CSS generator." },
+  { name: "clay.css", url: "https://github.com/topics/claymorphism", category: "Patterns & Assets", pricing: "Free", license: "Open source", mcp: false, desc: "Micro CSS utility style for puffy 3D claymorphism surfaces." },
+  { name: "meshgradient.com", url: "https://meshgradient.com", category: "Patterns & Assets", pricing: "Freemium", license: "Web tool", mcp: false, desc: "Multi-stop organic mesh gradient generator and exporter." },
+  { name: "fffuel", url: "https://www.fffuel.co", category: "Patterns & Assets", pricing: "Free", license: "Web tools", mcp: false, desc: "Generative SVG/CSS suite for waves, blobs, noise grain, and fluid patterns." },
+  { name: "Haikei", url: "https://haikei.app", category: "Patterns & Assets", pricing: "Free", license: "Web tool", mcp: false, desc: "Generative SVG backgrounds, layered waves, grids, and blobs." }
 ];
 

@@ -47,6 +47,14 @@ When building expressive landing pages or portfolios with React + `motion`:
 | **paperanimation.ai** | [paperanimation.ai](https://paperanimation.ai) | AI paper collage / origami video animation generator (MP4, transparent PNG) | Check site | Social hooks, editorial collage B-roll |
 | **Scrolltide** | [scrolltide.co](https://scrolltide.co) (`/components`, `/shaders`) | Scroll-driven templates, React/Tailwind blocks, WebGL/GLSL/WebGPU shaders, MCP/CLI | Check site | Animated hero shaders, scroll storytelling via AI agents |
 | **3d.site.recordmee.com** | [3d.site.recordmee.com](https://3d.site.recordmee.com) | 3D web design and scroll-animation inspiration collection by Recordmee | Check site | 3D hero & WebGL layout references |
+| **Lenis** | [github.com/darkroomengineering/lenis](https://github.com/darkroomengineering/lenis) | Normalized smooth scroll loop exposing scroll velocity/progress | MIT (free) | Linking scroll velocity to WebGL, parallax & editorial pacing |
+| **Satus** | [github.com/darkroomengineering/satus](https://github.com/darkroomengineering/satus) | High-motion Next.js App Router starter by Darkroom Engineering | MIT (free) | Award-style motion + WebGL architecture starting point |
+| **AutoAnimate** | [github.com/formkit/auto-animate](https://github.com/formkit/auto-animate) | Zero-config drop-in list/layout animation utility (React/Vue/Svelte/Solid) | MIT (free) | Adding instant transitions to filtered lists, accordions & toasts |
+| **GSAP** | [github.com/greensock/GSAP](https://github.com/greensock/GSAP) / [gsap.com](https://gsap.com) | Professional JS animation & timeline platform (`ScrollTrigger`) | Free standard license | Complex choreographed sequences & pinned scroll storytelling |
+| **Theatre.js** | [github.com/theatre-js/theatre](https://github.com/theatre-js/theatre) | Visual timeline/keyframe editor integrated with React Three Fiber (`@theatre/r3f`) | Apache-2.0 | Director-level 3D camera paths & shader uniform timelines |
+| **Rive Web Runtime** | [github.com/rive-app/rive-wasm](https://github.com/rive-app/rive-wasm) | Interactive state-machine 2D/3D vector animation runtime (JS/WASM) | MIT runtime | Stateful characters, interactive icons & responsive UI illustrations |
+| **Paper Shaders** | [github.com/paper-design/shaders](https://github.com/paper-design/shaders) | Zero-dependency HTML canvas / React background & texture shaders | Apache-2.0 | Performant mesh/warp/grain shader backdrops without heavy 3D |
+| **drei (pmndrs)** | [github.com/pmndrs/drei](https://github.com/pmndrs/drei) | Helpers, cameras, controls & shader utilities for `@react-three/fiber` | MIT (free) | Building React Three.js scenes with far less boilerplate |
 
 > Note on original shorthand `flohoeller/affect`: no standalone repo exists under that exact name; the author's active repo is `flohoeller/affectui`.
 

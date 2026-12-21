@@ -2,6 +2,17 @@
 
 All notable changes to `web-craft` are documented here.
 
+## v1.5.0 — 2026-12-21
+
+Expanded from 91 to **139 curated resources** and added a dedicated aesthetic styles guide:
+
+- **New guide:** `references/aesthetic-styles.md` mapping Linear dark glass, liquid glass / glassmorphism, warm paper editorial / Swiss, neobrutalism, industrial brutalist, claymorphism, neumorphism, mesh/aurora gradients, and bento grids with tokens, guardrails, and matching repos/generators.
+- **`DESIGN.md` & aesthetic-named skill hubs:** Added `VoltAgent/awesome-design-md`, `VoltAgent/awesome-claude-design`, `bergside/awesome-design-skills`, `typeui.sh`, `awesome-shadcn-ui`, `awesome-design-systems`, `awesome-design`, `ekmas/neobrutalism-components`, `ObaidQatan/liquid-glass-component-library`, `KhushangSingh/Glasio-UI`, and `lorelum/lumen-ui`.
+- **UI primitives & AI blocks:** Added `assistant-ui`, `prompt-kit`, `cmdk`, `Vaul`, `NumberFlow`, `Base UI`, `React Spectrum / Aria`, `Coss UI (ex-Origin UI)`, `Kokonut UI`, `HextaUI`, `Tailark`, and `Skiper UI`.
+- **Motion, scroll, shaders & 3D:** Added `Lenis`, `Satus`, `AutoAnimate`, `GSAP`, `Theatre.js`, `Rive Web Runtime`, `Paper Shaders`, and `drei (pmndrs)`.
+- **Typography, icons, color & CSS generators:** Added `Geist Font`, `Fontsource`, `Fontshare`, `UNCUT`, `Velvetyne`, `Phosphor Icons`, `Tabler Icons`, `Iconify`, `svgl`, `Radix Colors`, `okcolor`, `ui.glass`, `neumorphism.io`, `clay.css`, `meshgradient.com`, `fffuel`, and `Haikei`.
+- Updated `site/` (new `Styles & DESIGN.md` filter tab + 139 rows), `SKILL.md`, `references/upstream-source-map.md`, `README.md`, and `README.tr.md`.
+
 ## v1.4.0 — 2026-12-21
 
 Real-world dogfooding fixes from building a Tauri + React desktop AI coding app (`switchboard`):
