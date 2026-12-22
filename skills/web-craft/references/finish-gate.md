@@ -15,7 +15,7 @@ Capture real rendered screenshots across:
 
 ## 2. Side-by-side redline comparison
 
-Compare your captured screenshots directly against the 2–3 real reference screens you inspected in Step 2:
+Compare your captured screenshots directly against the **3–5 real reference screens** you inspected in Step 2:
 
 - [ ] **Card soup check:** no nested bordered boxes (`window > panel > card > inner card > badge`); sibling rows use hairlines or tonal shifts instead.
 - [ ] **Control craft check:** no raw HTML checkboxes, ugly default number inputs, or `"Update"`/`"Güncelle"` submit buttons for numeric tweaks; styled switches, live steppers, and accessible selects are used.

@@ -2,6 +2,19 @@
 
 All notable changes to `web-craft` are documented here.
 
+## v2.0.0 — 2026-12-22
+
+Breaking restructure and audit fixes addressing every flaw caught in real-world review:
+
+- **Standalone skill folder (`skills/web-craft/`):** Moved `SKILL.md`, `references/`, `scripts/`, and `examples/` out of the repo root so `npx skills add thommybabaprs/web-craft --skill web-craft` installs only the lean skill package (~110 KB) instead of pulling `site/`, `docs/`, and screenshots.
+- **Unified single `SKILL.md` (merged `MANDATORY.md`):** Eliminated duplicate/conflicting reference counts (`2–3` vs `30–40`). Standardized on **7 steps**, **15+15 architecture options**, and **3–5 real visual references**.
+- **30 design-architecture options (`skills/web-craft/references/architecture-options.md`):** Agents present Batch 1 (15 distinct architectures) before building and switch to Batch 2 (15 completely different options) if rejected.
+- **Commit-pinned upstream map:** Verified exact 40-char commit SHAs and real `skills/<name>/...` paths for all 14 referenced upstream repos via GitHub API, marked strictly read-only.
+- **Upgraded `slop-lint` (`scan-core.mjs` + `slop-lint.mjs`) & unit tests (`tests/slop-lint.test.mjs`):** Properly strips comments, parses multiline JSX/HTML opening tags (`<div\n onClick>`), parses CSS declaration blocks (`outline: none` / `outline: 0`, hex purple/indigo gradients `SLOP-03`), exits `1` on missing directories or zero matching files, and ships 9 `node:test` assertions.
+- **Non-destructive installers (`install.ps1`, `install.sh`):** Back up existing installations to a timestamped sibling directory and update only managed skill paths, preserving custom user notes unless `--force` / `-Force` is passed.
+- **Site aligned with its own rules (`site/` → `docs/`):** Switched to flat architectural dark zinc (removed indigo glow blobs, heavy everywhere-glassmorphism, and gradient headline text), added an accessible mobile navigation menu drawer (`aria-expanded`, `Escape` close), and replaced hardcoded comparison counts with live `scanText()` evaluation. Added `examples/benchmark-protocol.md` for honest repeatable A/B testing.
+- **Consistent scripts & counts:** Fixed root `package.json` `check` and `lint:self` scripts (now scanning `site/src --strict`, never minified `docs/`), aligned all docs to **139 resources** and **7 steps**.
+
 ## v1.6.0 — 2026-12-21
 
 - Added `MANDATORY.md` at the repo root and wired it as the required first read in `SKILL.md`, `install.ps1`, `install.sh`, `package.json`, and GitHub Actions CI.

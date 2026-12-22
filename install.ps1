@@ -1,6 +1,7 @@
 param(
     [ValidateSet("antigravity", "claude", "cursor", "codex", "project")]
-    [string]$Target = "antigravity"
+    [string]$Target = "antigravity",
+    [switch]$Force
 )
 
 $ErrorActionPreference = "Stop"
@@ -8,18 +9,19 @@ $ErrorActionPreference = "Stop"
 $SkillName = "web-craft"
 $RepoZipUrl = "https://github.com/thommybabaprs/web-craft/archive/refs/heads/main.zip"
 
-$LocalDir = $null
+$LocalSkillDir = $null
 if ($MyInvocation.MyCommand.Path) {
-    $Candidate = Split-Path -Parent $MyInvocation.MyCommand.Path
+    $ScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
+    $Candidate = Join-Path $ScriptRoot "skills\web-craft"
     if (Test-Path (Join-Path $Candidate "SKILL.md")) {
-        $LocalDir = $Candidate
+        $LocalSkillDir = $Candidate
     }
 }
 
 $TempRoot = $null
 try {
-    if ($LocalDir) {
-        $SourceDir = $LocalDir
+    if ($LocalSkillDir) {
+        $SourceDir = $LocalSkillDir
     } else {
         $TempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("web-craft-" + [System.Guid]::NewGuid().ToString("N"))
         New-Item -ItemType Directory -Path $TempRoot -Force | Out-Null
@@ -27,7 +29,7 @@ try {
         Write-Host "Downloading web-craft from GitHub..."
         Invoke-WebRequest -Uri $RepoZipUrl -OutFile $ZipPath -UseBasicParsing
         Expand-Archive -Path $ZipPath -DestinationPath $TempRoot -Force
-        $SourceDir = Join-Path $TempRoot "web-craft-main"
+        $SourceDir = Join-Path $TempRoot "web-craft-main\skills\web-craft"
     }
 
     switch ($Target) {
@@ -39,10 +41,25 @@ try {
     }
 
     if (Test-Path $Dest) {
-        Remove-Item -Path $Dest -Recurse -Force
+        if ($Force) {
+            Remove-Item -Path $Dest -Recurse -Force
+        } else {
+            $Stamp = Get-Date -Format "yyyyMMdd-HHmmss"
+            $Backup = "$Dest.backup-$Stamp"
+            Copy-Item -Path $Dest -Destination $Backup -Recurse -Force
+            Write-Host "Backed up existing install to: $Backup" -ForegroundColor Yellow
+            # Update only skill-managed paths; leave user notes/files untouched
+            foreach ($Managed in @("SKILL.md", "references", "scripts", "examples")) {
+                $TargetItem = Join-Path $Dest $Managed
+                if (Test-Path $TargetItem) {
+                    Remove-Item -Path $TargetItem -Recurse -Force
+                }
+            }
+        }
     }
 
     New-Item -ItemType Directory -Path $Dest -Force | Out-Null
+    Copy-Item -Path (Join-Path $SourceDir "SKILL.md") -Destination (Join-Path $Dest "SKILL.md") -Force
     foreach ($Folder in @("references", "scripts", "examples")) {
         $SrcFolder = Join-Path $SourceDir $Folder
         if (Test-Path $SrcFolder) {
@@ -50,15 +67,9 @@ try {
             Copy-Item -Path (Join-Path $SrcFolder "*") -Destination (Join-Path $Dest $Folder) -Recurse -Force
         }
     }
-    foreach ($RootFile in @("SKILL.md", "MANDATORY.md")) {
-        $SrcFile = Join-Path $SourceDir $RootFile
-        if (Test-Path $SrcFile) {
-            Copy-Item -Path $SrcFile -Destination (Join-Path $Dest $RootFile) -Force
-        }
-    }
 
     Write-Host "Installed $SkillName to: $Dest" -ForegroundColor Green
-    Write-Host "Target mode: $Target"
+    Write-Host "Target mode: $Target (existing custom notes preserved unless -Force was used)"
 } finally {
     if ($TempRoot -and (Test-Path $TempRoot)) {
         Remove-Item -Path $TempRoot -Recurse -Force -ErrorAction SilentlyContinue

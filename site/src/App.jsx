@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   AnimatePresence,
   MotionConfig,
@@ -8,141 +8,83 @@ import {
   useTransform,
 } from "motion/react";
 import { RESOURCES } from "./data/resources.js";
+import { scanText } from "../../skills/web-craft/scripts/scan-core.mjs";
 
 const EASE_OUT = [0.22, 1, 0.36, 1];
 const VIEWPORT = { once: true, amount: "some" };
+
+const NAV_ITEMS = [
+  { href: "#showcase", label: "Showcase" },
+  { href: "#pipeline", label: "7 Steps" },
+  { href: "#compare", label: "Pattern Check" },
+  { href: "#playground", label: "slop-lint" },
+  { href: "#catalog", label: "139 Resources" },
+];
 
 const INSTALL_COMMANDS = {
   cli: {
     label: "skills CLI",
     prefix: "$",
-    cmd: "npx skills add thommybabaprs/web-craft",
-    note: "Works with Antigravity, Claude Code, Cursor, Codex, and skills-compatible agents.",
+    cmd: "npx skills add thommybabaprs/web-craft --skill web-craft",
+    note: "Installs only skills/web-craft/ (~110 KB) without site assets or screenshots.",
   },
   win: {
     label: "Windows",
     prefix: ">",
     cmd: "irm https://raw.githubusercontent.com/thommybabaprs/web-craft/main/install.ps1 | iex",
-    note: "Zero-clone Windows install straight into ~/.gemini/config/skills/web-craft.",
+    note: "Backs up any existing install and preserves custom files unless -Force is passed.",
   },
   unix: {
     label: "macOS/Linux",
     prefix: "$",
     cmd: "curl -fsSL https://raw.githubusercontent.com/thommybabaprs/web-craft/main/install.sh | bash",
-    note: "Zero-clone macOS/Linux install. Pass -s -- --target claude for Claude Code.",
+    note: "Backs up any existing install and preserves custom files unless --force is passed.",
   },
   clone: {
     label: "Git",
     prefix: "$",
     cmd: "git clone https://github.com/thommybabaprs/web-craft.git && cd web-craft && bash ./install.sh",
-    note: "Clone locally to inspect references, edit rules, or run scripts/slop-lint.mjs.",
+    note: "Clone locally to inspect references, run node --test, or customize rules.",
   },
 };
 
 const PIPELINE = [
-  {
-    step: "Step 1",
-    tag: "upstream reads",
-    title: "Read upstream skill repos",
-    body: "Open actual upstream files (taste-skill, unslop, impeccable, emilkowalski/skills, affectui, tastecode) instead of relying on summaries.",
-  },
-  {
-    step: "Step 2",
-    tag: "visual refs",
-    title: "Inspect real screens first",
-    body: "Examine 2–3 real sites or search GitHub for novel app types and log concrete layout, panel, control, and spacing notes.",
-  },
-  {
-    step: "Step 3",
-    tag: "contract",
-    title: "Lock 5-line design contract",
-    body: "Define audience, mode (Operate/Read/Persuade/Experience), substrate/accent, type pair, and non-generic macro rhythm.",
-  },
-  {
-    step: "Step 4",
-    tag: "primitives + motion",
-    title: "Build with real UI primitives",
-    body: "Use Tailwind/Radix/shadcn/Lucide/motion for dialogs, switches, steppers, drawers, and scroll choreography — never raw ugly HTML inputs.",
-  },
-  {
-    step: "Step 5",
-    tag: "9-pass + lint",
-    title: "9-pass unslop & regex scan",
-    body: "Run the ordered 9-pass cleanup and scripts/slop-lint.mjs as a mechanical helper (never as sole proof of craft).",
-  },
-  {
-    step: "Step 6",
-    tag: "redline gate",
-    title: "Side-by-side redline check",
-    body: "Compare live screenshots (empty state, active state, modals, mobile) directly against your Step 2 references and fix every defect.",
-    gate: true,
-  },
+  { step: "Step 1", title: "Present 15 architecture options", body: "Offer 15 distinct layout, palette, type, and motion directions (Batch 1). If all 15 are rejected, offer a completely fresh Batch 2 (Options 16–30)." },
+  { step: "Step 2", title: "Inspect 3–5 real references", body: "Visually examine 3–5 shipped websites/screens and read commit-pinned upstream skill docs (read-only). Search GitHub for novel app types." },
+  { step: "Step 3", title: "Lock the 5-line design contract", body: "Fix audience, mode (Operate/Read/Persuade/Experience), OKLCH/CSS variables, max 2 fonts + mono, and concrete macro layout." },
+  { step: "Step 4", title: "Choose real UI primitives", body: "Use Tailwind, Radix/Base UI/shadcn, Lucide/Phosphor, Sonner, cmdk, Vaul, and motion — never raw ugly HTML checkboxes or unstyled modals." },
+  { step: "Step 5", title: "Build stage, geometry & states", body: "4px grid, concentric radii, max 1 bordered container level, collapsed empty sidebars, truthful provider states, and full empty/loading/error coverage." },
+  { step: "Step 6", title: "9-pass cleanup & static scan", body: "Run the ordered 9-pass unslop cleanup and run slop-lint.mjs on your source directory as a mechanical helper (never as sole proof)." },
+  { step: "Step 7", title: "Side-by-side redline check", body: "Capture real screenshots (1440, 1280, 768, 390, empty state, modals), compare against your 3–5 references, fix defects, and re-verify.", gate: true },
 ];
 
-const LINT_RULES = [
-  { id: "MOTION-01", severity: "error", pattern: /\bease-in\b(?!-out)/g, message: "Avoid ease-in on UI transitions. Use ease-out or a custom cubic-bezier." }, // slop-lint-ignore
-  { id: "MOTION-02", severity: "error", pattern: /transition\s*:\s*all\b|\btransition-all\b/g, message: "Avoid transition: all. Specify transform, opacity, or clip-path." }, // slop-lint-ignore
-  { id: "MOTION-03", severity: "warn", pattern: /duration-(?:500|700|1000)\b|transition-duration\s*:\s*(?:[5-9]\d\d|\d{4,})ms/g, message: "UI transition >= 500ms may feel sluggish. Aim under 300ms." },
-  { id: "A11Y-01", severity: "error", pattern: /\boutline-none\b(?![^\n]*focus-visible)/g, message: "Removing outline without focus-visible replacement breaks keyboard navigation." },
-  { id: "A11Y-02", severity: "warn", pattern: /<(?:div|span)\b[^>]*\bonClick\s*=/g, message: "Interactive click on <div>/<span>. Prefer semantic <button> or <a>." },
-  { id: "A11Y-03", severity: "error", pattern: /onPaste\s*=\s*\{[^}]*preventDefault/g, message: "Never block paste inside form inputs." },
-  { id: "SLOP-01", severity: "warn", pattern: /\b(?:from|via|to)-(?:purple|indigo|violet)-(?:400|500|600|700)\b/g, message: "Default purple/indigo gradient detected. Verify brand intent." },
-  { id: "SLOP-02", severity: "warn", pattern: /shadow-(?:purple|indigo|violet)-\d+/g, message: "Colored purple/indigo glow shadow detected." },
-  { id: "COPY-01", severity: "error", pattern: /\blorem ipsum\b/gi, message: "Placeholder lorem ipsum copy detected." }, // slop-lint-ignore
-  { id: "COPY-02", severity: "warn", pattern: />\s*0[1-9]\s*\/\/\s*</g, message: "Decorative 01 // numbering tell detected (U2)." },
-  { id: "COPY-03", severity: "warn", pattern: /\b(?:Loading|Saving|Submitting|Processing)\.\.\./g, message: "Use typographic ellipsis (…) instead of three ASCII dots." },
-  { id: "FONT-01", severity: "warn", pattern: /font-family\s*:\s*['"]?(?:Inter|Roboto|Arial|Open Sans)\b/gi, message: "Default template font detected. Confirm intentional pairing." },
-  { id: "APP-01", severity: "warn", pattern: /<input\b[^>]*type\s*=\s*["']checkbox["']/gi, message: "Raw HTML checkbox detected. Prefer a styled Switch/Checkbox primitive in product UI." },
-  { id: "APP-02", severity: "warn", pattern: /<input\b[^>]*type\s*=\s*["']number["']/gi, message: "Raw HTML number input detected. Consider a live stepper or slider." },
-  { id: "COPY-04", severity: "warn", pattern: /\btokio::process::Command\b|\(subprocess\)|\btauri::command\b/gi, message: "Implementation internal leaked into UI code. Keep user-facing copy plain." },
-  { id: "COPY-05", severity: "warn", pattern: /Anahtar\s*\/\s*komut\s*yok|Key\s*\/\s*command\s*missing/gi, message: "Lazy mixed status label detected. Give API keys and CLI binaries distinct states." },
-];
-
+// Real source snippets passed straight into the real scanText() engine (zero hardcoded counts!)
 const SAMPLE_SLOP = [
-  '<div onClick={openModal} className="from-purple-500 to-indigo-600 shadow-purple-500/40 transition-all duration-700 ease-in outline-none">', // slop-lint-ignore
-  "  <span>01 //</span>", // slop-lint-ignore
-  "  <p>Lorem ipsum dolor sit amet, consectetur...</p>", // slop-lint-ignore
+  "<div", // slop-lint-ignore
+  "  onClick={openModal}", // slop-lint-ignore
+  '  className="from-purple-500 to-indigo-600 transition-all duration-700 ease-in"', // slop-lint-ignore
+  ">",
+  '  <input type="checkbox" />', // slop-lint-ignore
+  '  <input type="number" />', // slop-lint-ignore
+  "  <p>Runs via tokio::process::Command (subprocess)</p>", // slop-lint-ignore
+  "  <span>Anahtar / komut yok</span>", // slop-lint-ignore
   "  <button>Loading...</button>", // slop-lint-ignore
   "</div>",
-  "<style>",
-  "  .title { font-family: Inter, sans-serif; }", // slop-lint-ignore
-  "</style>",
 ].join("\n");
 
 const SAMPLE_CLEAN = [
   "<button",
   '  type="button"',
   "  onClick={openLedger}",
-  '  className="rounded-full bg-white px-4 py-2 text-[#08090a] transition-transform duration-150 ease-out focus-visible:outline-2"',
+  '  className="rounded-md bg-[#f4f4f2] px-4 py-2 text-[#0b0b0d] transition-transform duration-150 ease-out focus-visible:outline-2"',
   ">",
   "  Open ledger",
   "</button>",
+  '<Switch checked={enabled} onCheckedChange={setEnabled} aria-label="Auto sync" />',
   '<p role="status" aria-live="polite">Loading payouts…</p>',
-  "<MotionConfig reducedMotion=\"user\">{children}</MotionConfig>",
 ].join("\n");
 
 const CATEGORIES = ["all", "UI & Core", "Design Skills", "Styles & DESIGN.md", "Motion & 3D", "Inspiration", "Patterns & Assets"];
-
-function runLint(source) {
-  const lines = source.split(/\r?\n/);
-  const hits = [];
-  lines.forEach((line, idx) => {
-    if (line.includes("slop-lint-ignore")) return;
-    LINT_RULES.forEach((rule) => {
-      rule.pattern.lastIndex = 0;
-      if (rule.pattern.test(line)) {
-        hits.push({
-          key: `${rule.id}-${idx}`,
-          line: idx + 1,
-          id: rule.id,
-          severity: rule.severity,
-          message: rule.message,
-        });
-      }
-    });
-  });
-  return hits;
-}
 
 function WebCraftLogo() {
   return (
@@ -158,6 +100,7 @@ function WebCraftLogo() {
 }
 
 export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [installKey, setInstallKey] = useState("cli");
   const [copied, setCopied] = useState(false);
   const [code, setCode] = useState(SAMPLE_SLOP);
@@ -172,29 +115,35 @@ export default function App() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 260, damping: 32, restDelta: 0.001 });
 
-  // Scroll-linked atmosphere parallax
-  const auraY = useTransform(scrollYProgress, [0, 0.5], [0, -140]);
-  const auraScale = useTransform(scrollYProgress, [0, 0.45], [1, 1.14]);
-  const leftAuraY = useTransform(scrollYProgress, [0, 1], [0, -220]);
-  const rightAuraY = useTransform(scrollYProgress, [0, 1], [0, 180]);
-
-  // Showcase scroll-linked perspective settle
   const { scrollYProgress: showcaseProgress } = useScroll({
     target: showcaseRef,
     offset: ["start end", "center center"],
   });
-  const showcaseScale = useTransform(showcaseProgress, [0, 1], [0.94, 1]);
-  const showcaseY = useTransform(showcaseProgress, [0, 1], [36, 0]);
-  const showcaseOpacity = useTransform(showcaseProgress, [0, 0.45], [0.6, 1]);
+  const showcaseScale = useTransform(showcaseProgress, [0, 1], [0.97, 1]);
+  const showcaseY = useTransform(showcaseProgress, [0, 1], [24, 0]);
 
-  const lintHits = useMemo(() => runLint(code), [code]);
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  // Dynamically computed counts (never hardcoded fake text)
+  const slopCompareHits = useMemo(() => scanText(SAMPLE_SLOP, "Before.tsx"), []);
+  const cleanCompareHits = useMemo(() => scanText(SAMPLE_CLEAN, "After.tsx"), []);
+  const slopCompareErr = slopCompareHits.filter((h) => h.severity === "error").length;
+  const slopCompareWarn = slopCompareHits.filter((h) => h.severity === "warn").length;
+
+  const lintHits = useMemo(() => scanText(code, "snippet.tsx"), [code]);
   const lintErrors = lintHits.filter((h) => h.severity === "error").length;
   const lintWarns = lintHits.filter((h) => h.severity === "warn").length;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return RESOURCES.filter((r) => {
-      if (category !== "all" && r.category !== category) return false;
+      if (category !== "all" && r.category !== catKey(category)) return false;
       if (pricing !== "all" && r.pricing !== pricing) return false;
       if (mcpOnly && !r.mcp) return false;
       if (!q) return true;
@@ -206,6 +155,10 @@ export default function App() {
       );
     });
   }, [query, category, pricing, mcpOnly]);
+
+  function catKey(c) {
+    return c;
+  }
 
   async function handleCopy() {
     try {
@@ -219,94 +172,117 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* Scroll progress rail */}
       <motion.div className="scroll-rail" style={{ scaleX }} aria-hidden="true" />
-
-      {/* Scroll-reactive ambient atmosphere */}
-      <div className="atmosphere" aria-hidden="true">
-        <motion.div className="aura aura-primary" style={{ y: auraY, scale: auraScale }} />
-        <motion.div className="aura aura-left" style={{ y: leftAuraY }} />
-        <motion.div className="aura aura-right" style={{ y: rightAuraY }} />
-      </div>
-      <div className="grain" aria-hidden="true" />
-
       <a href="#main" className="skip-link">Skip to main content</a>
 
       <header className="site-nav">
-        <motion.div
-          className="nav-inner"
-          initial={{ y: -16, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.45, ease: EASE_OUT }}
-        >
+        <div className="container nav-inner">
           <a href="#" className="brand">
             <WebCraftLogo />
             web-craft
           </a>
 
           <nav className="nav-links" aria-label="Primary">
-            <a href="#showcase">Showcase</a>
-            <a href="#compare">Compare</a>
-            <a href="#pipeline">Workflow</a>
-            <a href="#playground">slop-lint</a>
-            <a href="#catalog">139 Resources</a>
+            {NAV_ITEMS.map((item) => (
+              <a key={item.href} href={item.href}>{item.label}</a>
+            ))}
           </nav>
 
           <div className="nav-actions">
             <a
               href="https://github.com/thommybabaprs/web-craft"
-              className="btn btn-glass btn-sm"
+              className="btn btn-secondary btn-sm"
               target="_blank"
               rel="noopener noreferrer"
             >
               GitHub
             </a>
             <a href="#install" className="btn btn-primary btn-sm">Install</a>
+            <button
+              type="button"
+              className="menu-toggle"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                {menuOpen ? (
+                  <path d="M6 6l12 12M18 6L6 18" />
+                ) : (
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                )}
+              </svg>
+            </button>
           </div>
-        </motion.div>
+        </div>
+
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.nav
+              id="mobile-nav"
+              className="mobile-drawer"
+              aria-label="Mobile"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.16, ease: EASE_OUT }}
+            >
+              {NAV_ITEMS.map((item) => (
+                <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+                  {item.label}
+                </a>
+              ))}
+              <a
+                href="https://github.com/thommybabaprs/web-craft"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMenuOpen(false)}
+              >
+                GitHub
+              </a>
+            </motion.nav>
+          )}
+        </AnimatePresence>
       </header>
 
       <main id="main">
-        {/* Hero */}
+        {/* Flat architectural hero */}
         <section className="hero" id="install">
-          <div className="hero-horizon" aria-hidden="true" />
-          <div className="container">
-            <motion.h1
-              className="hero-title"
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: EASE_OUT }}
-            >
-              Stop shipping <em>identical</em> AI pages.
-            </motion.h1>
+          <div className="container hero-grid">
+            <div>
+              <h1 className="hero-title">
+                Stop shipping <em>identical</em> AI pages.
+              </h1>
+              <p className="hero-lead">
+                Standalone design-engineering skill in <code>skills/web-craft/</code>. Offers 15+15 architecture options, pins upstream references to verified commits, pairs real UI primitives with motion, and ships a tested static scanner.
+              </p>
+              <div className="hero-cta-row">
+                <a href="#catalog" className="btn btn-primary">Explore {RESOURCES.length} resources</a>
+                <a href="#playground" className="btn btn-secondary">Try slop-lint</a>
+              </div>
 
-            <motion.p
-              className="hero-lead"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT }}
-            >
-              One modular design-engineering skill for Antigravity, Claude Code, Cursor, and Codex. Combines anti-slop rules, named aesthetic styles, scroll choreography, and a zero-dependency linter with 139 curated resources.
-            </motion.p>
+              <div className="hero-metrics tabular">
+                <div>
+                  <span className="metric-val">{RESOURCES.length}</span>
+                  <span className="metric-label">curated sources</span>
+                </div>
+                <div>
+                  <span className="metric-val">15+15</span>
+                  <span className="metric-label">architecture options</span>
+                </div>
+                <div>
+                  <span className="metric-val">7</span>
+                  <span className="metric-label">execution steps</span>
+                </div>
+                <div>
+                  <span className="metric-val">v2.0.0</span>
+                  <span className="metric-label">MIT license</span>
+                </div>
+              </div>
+            </div>
 
-            <motion.div
-              className="hero-cta-row"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.14, ease: EASE_OUT }}
-            >
-              <a href="#catalog" className="btn btn-primary">Explore 139 resources</a>
-              <a href="#playground" className="btn btn-glass">Try live slop-lint</a>
-            </motion.div>
-
-            {/* Shared layoutId install console */}
-            <motion.aside
-              className="install-shell"
-              aria-label="Install commands"
-              initial={{ opacity: 0, y: 20, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.58, delay: 0.2, ease: EASE_OUT }}
-            >
+            <aside className="install-shell" aria-label="Install commands">
               <div className="install-inner">
                 <div className="install-tabs" role="tablist" aria-label="Installation method">
                   {Object.entries(INSTALL_COMMANDS).map(([key, item]) => {
@@ -342,10 +318,10 @@ export default function App() {
                       <motion.p
                         key={installKey}
                         className="cmd-text"
-                        initial={{ opacity: 0, y: 5 }}
+                        initial={{ opacity: 0, y: 4 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -5 }}
-                        transition={{ duration: 0.16, ease: EASE_OUT }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={{ duration: 0.14, ease: EASE_OUT }}
                       >
                         <span className="cmd-prefix" aria-hidden="true">
                           {INSTALL_COMMANDS[installKey].prefix}
@@ -364,35 +340,23 @@ export default function App() {
                   <p className="install-note">{INSTALL_COMMANDS[installKey].note}</p>
                 </div>
               </div>
-            </motion.aside>
-
-            <motion.div
-              className="hero-metrics tabular"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.28, ease: EASE_OUT }}
-            >
-              <div className="metric-item"><span className="metric-val">139</span><span className="metric-label">sources</span></div>
-              <div className="metric-item"><span className="metric-val">16</span><span className="metric-label">lint rules</span></div>
-              <div className="metric-item"><span className="metric-val">React + Motion</span><span className="metric-label">v1.6.0</span></div>
-              <div className="metric-item"><span className="metric-val">MIT</span><span className="metric-label">open</span></div>
-            </motion.div>
+            </aside>
           </div>
         </section>
 
-        {/* Scroll-scaled real production showcase */}
+        {/* Real production showcase */}
         <section className="section" id="showcase" ref={showcaseRef}>
           <div className="container">
             <motion.div
               className="section-head"
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT}
-              transition={{ duration: 0.45, ease: EASE_OUT }}
+              transition={{ duration: 0.4, ease: EASE_OUT }}
             >
               <h2 className="section-title">Built with web-craft</h2>
               <p className="section-desc">
-                A real shipped digital-product storefront created using this skill: architectural imagery, serif display hierarchy, frosted pill navigation, and clean light product cards.
+                One shipped storefront created with this skill. See <code>examples/benchmark-protocol.md</code> for how to run reproducible A/B tests across 3–5 prompts.
               </p>
             </motion.div>
 
@@ -400,8 +364,8 @@ export default function App() {
               href="https://kuzvio.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="glass-frame"
-              style={{ scale: showcaseScale, y: showcaseY, opacity: showcaseOpacity }}
+              className="showcase-frame"
+              style={{ scale: showcaseScale, y: showcaseY }}
             >
               <img
                 src={`${import.meta.env.BASE_URL}showcase-kuzvio.jpg`}
@@ -410,173 +374,75 @@ export default function App() {
               />
               <div className="showcase-bar tabular">
                 <span style={{ color: "var(--ink)" }}>kuzvio.vercel.app</span>
-                <span style={{ color: "#a5b4fc" }}>Open live site →</span>
+                <span style={{ color: "var(--accent-hover)" }}>Open live site →</span>
               </div>
             </motion.a>
           </div>
         </section>
 
-        {/* Before / After */}
-        <section className="section" id="compare">
+        {/* 7-step hairline-ruled pipeline */}
+        <section className="section" id="pipeline">
           <div className="container">
-            <motion.div
-              className="section-head"
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VIEWPORT}
-              transition={{ duration: 0.45, ease: EASE_OUT }}
-            >
-              <h2 className="section-title">Default output vs. web-craft</h2>
+            <div className="section-head">
+              <h2 className="section-title">7-step execution loop</h2>
               <p className="section-desc">
-                Side-by-side HTML/CSS comparison rendered live: the generic template on the left against refined dark glass layering and hairline hierarchy on the right.
+                One unified <code>SKILL.md</code> replaces the old split rules — no contradictory reference counts, no bloated context.
               </p>
-            </motion.div>
+            </div>
 
-            <motion.div
-              className="glass-frame"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VIEWPORT}
-              transition={{ duration: 0.5, ease: EASE_OUT }}
-            >
-              <div className="compare-grid">
-                <div className="mock-frame mock-slop">
-                  <div className="mock-chrome">
-                    <span className="chrome-dots" aria-hidden="true"><i /><i /><i /></span>
-                    <span>Before · default AI output</span>
-                  </div>
-                  <div className="slop-body">
-                    <span className="slop-pill">INTRODUCING AI v2.4</span>
-                    <h3 className="slop-h3">Revolutionize Your<br /><span>Workflow Seamlessly</span></h3>
-                    <p className="slop-sub">Unlock next-level productivity with AI (powered by AI)</p>
-                    <div className="slop-btns">
-                      <span className="slop-btn-p">Get Started</span>
-                      <span className="slop-btn-s">Learn More</span>
-                    </div>
-                    <div className="slop-cards">
-                      <div className="slop-card">
-                        <small>{"01 //"}</small>
-                        <b>Blazing Fast</b>
-                        <p>Seamless speed that scales effortlessly.</p>
-                      </div>
-                      <div className="slop-card">
-                        <small>{"02 //"}</small>
-                        <b>AI Powered</b>
-                        <p>Smart workflows built for modern teams.</p>
-                      </div>
-                      <div className="slop-card">
-                        <small>{"03 //"}</small>
-                        <b>Enterprise Ready</b>
-                        <p>Robust security for your growing business.</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mock-frame mock-craft">
-                  <div className="mock-chrome">
-                    <span className="chrome-dots" aria-hidden="true"><i /><i /><i /></span>
-                    <span>After · web-craft</span>
-                  </div>
-                  <div className="craft-body">
-                    <div className="craft-nav">
-                      <strong>tallyline</strong>
-                      <div>
-                        <span>Ledger</span>
-                        <span>Docs</span>
-                        <span style={{ color: "var(--ink)" }}>Sign in</span>
-                      </div>
-                    </div>
-
-                    <div className="craft-hero">
-                      <div>
-                        <h3 className="craft-h3">Daily payouts, reconciled in one ledger.</h3>
-                        <p className="craft-sub">Flag mismatches automatically and export clean CSV batches for accounting.</p>
-                        <div className="craft-actions">
-                          <span className="craft-cta">Open ledger</span>
-                          <span style={{ color: "var(--ink-secondary)" }}>View docs →</span>
-                        </div>
-                      </div>
-                      <div className="craft-artifact">
-                        <div className="craft-artifact-in tabular">
-                          <div className="art-row">
-                            <span style={{ color: "var(--ink-muted)" }}>Batch</span>
-                            <span>DEC 21</span>
-                          </div>
-                          <div className="art-row">
-                            <span style={{ color: "var(--ink-muted)" }}>Matched</span>
-                            <span>$148,290.00</span>
-                          </div>
-                          <div className="art-row">
-                            <span style={{ color: "var(--ink-muted)" }}>Flagged</span>
-                            <span style={{ color: "#a5b4fc" }}>3 items</span>
-                          </div>
-                          <div className="art-bar"><i /></div>
-                          <div style={{ textAlign: "right", color: "var(--ink-muted)", fontSize: "0.65rem" }}>98.4% cleared</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="craft-rows">
-                      <div className="craft-row">
-                        <b>Concentric geometry</b>
-                        <span>outer = inner + padding, 4px scale</span>
-                      </div>
-                      <div className="craft-row">
-                        <b>Scroll choreography</b>
-                        <span>useScroll, layoutId, reduced-motion</span>
-                      </div>
-                      <div className="craft-row">
-                        <b>Full state coverage</b>
-                        <span>loading, empty, error, focus-visible</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="compare-footer tabular">
-                <div className="status-bad">SLOP-LINT: 2 errors, 6 warnings · U1/U2/U5 tells</div>
-                <div className="status-good">SLOP-LINT: PASS · 0 errors · AA contrast · sub-300ms ease-out</div>
-              </div>
-            </motion.div>
+            <div className="pipeline-list">
+              {PIPELINE.map((item, idx) => (
+                <motion.div
+                  key={item.step}
+                  className={`pipe-row ${item.gate ? "is-gate" : ""}`}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={VIEWPORT}
+                  transition={{ duration: 0.35, delay: idx * 0.04, ease: EASE_OUT }}
+                >
+                  <span className="pipe-num tabular">{item.step}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* Staggered glass bento pipeline */}
-        <section className="section" id="pipeline">
+        {/* Honest illustrative pattern comparison with REAL computed lint output */}
+        <section className="section" id="compare">
           <div className="container">
-            <motion.div
-              className="section-head"
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VIEWPORT}
-              transition={{ duration: 0.45, ease: EASE_OUT }}
-            >
-              <h2 className="section-title">Six-step execution pipeline</h2>
+            <div className="section-head">
+              <h2 className="section-title">Illustrative pattern check</h2>
               <p className="section-desc">
-                Progressive disclosure keeps context lean: the agent loads only the reference docs relevant to the current step.
+                Both code snippets below are scanned live by the exact <code>scanText()</code> engine in <code>skills/web-craft/scripts/slop-lint.mjs</code> — no hardcoded results.
               </p>
-            </motion.div>
+            </div>
 
-            <div className="pipeline">
-              {PIPELINE.map((item, idx) => (
-                <motion.article
-                  key={item.step}
-                  className={`pipe-step ${item.gate ? "is-gate" : ""}`}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={VIEWPORT}
-                  transition={{ duration: 0.42, delay: idx * 0.055, ease: EASE_OUT }}
-                >
-                  <div className="pipe-num tabular">
-                    <span>{item.step}</span>
-                    <span>{item.tag}</span>
-                  </div>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                </motion.article>
-              ))}
+            <div className="compare-grid">
+              <div className="specimen">
+                <div className="specimen-head">
+                  <span>Before.tsx (illustrative slop snippet)</span>
+                  <span className="badge badge-err tabular">{slopCompareErr} error(s)</span>
+                </div>
+                <pre className="specimen-code">{SAMPLE_SLOP}</pre>
+                <div className="specimen-foot status-bad tabular">
+                  {`Computed: ${slopCompareErr} error(s), ${slopCompareWarn} warning(s) across ${slopCompareHits.map((h) => h.id).filter((v, i, a) => a.indexOf(v) === i).join(", ")}`}
+                </div>
+              </div>
+
+              <div className="specimen">
+                <div className="specimen-head">
+                  <span>After.tsx (illustrative clean snippet)</span>
+                  <span className="badge badge-pass tabular">{cleanCompareHits.length} issues</span>
+                </div>
+                <pre className="specimen-code">{SAMPLE_CLEAN}</pre>
+                <div className="specimen-foot status-good tabular">
+                  {cleanCompareHits.length === 0
+                    ? "Computed: PASS — 0 static matches (visual redline still required)"
+                    : `Computed: ${cleanCompareHits.length} issue(s)`}
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -584,26 +450,14 @@ export default function App() {
         {/* Live slop-lint playground */}
         <section className="section" id="playground">
           <div className="container">
-            <motion.div
-              className="section-head"
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VIEWPORT}
-              transition={{ duration: 0.45, ease: EASE_OUT }}
-            >
+            <div className="section-head">
               <h2 className="section-title">Live slop-lint playground</h2>
               <p className="section-desc">
-                Runs the exact same rule engine shipped in <code>scripts/slop-lint.mjs</code>. Paste JSX, TSX, HTML, or CSS below to check it instantly.
+                Catches multiline <code>&lt;div onClick&gt;</code>, CSS <code>outline: none</code>, hex purple gradients, raw checkboxes/number inputs, leaked internals, and lazy status strings.
               </p>
-            </motion.div>
+            </div>
 
-            <motion.div
-              className="lint-grid"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VIEWPORT}
-              transition={{ duration: 0.48, ease: EASE_OUT }}
-            >
+            <div className="lint-grid">
               <div className="lint-pane">
                 <div className="pane-head">
                   <label htmlFor="lint-input">snippet.tsx</label>
@@ -634,7 +488,7 @@ export default function App() {
                       lintHits.length === 0 ? "badge-pass" : lintErrors > 0 ? "badge-err" : "badge-warn"
                     }`}
                   >
-                    {lintHits.length === 0 ? "PASS · 0 errors" : `${lintErrors} error(s) · ${lintWarns} warning(s)`}
+                    {lintHits.length === 0 ? "PASS · 0 matches" : `${lintErrors} error(s) · ${lintWarns} warning(s)`}
                   </span>
                 </div>
                 <div className="lint-results" aria-live="polite">
@@ -643,22 +497,22 @@ export default function App() {
                       <motion.div
                         key="lint-pass"
                         className="lint-empty"
-                        initial={{ opacity: 0, scale: 0.96 }}
-                        animate={{ opacity: 1, scale: 1 }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        transition={{ duration: 0.2, ease: EASE_OUT }}
+                        transition={{ duration: 0.16 }}
                       >
-                        PASS — zero anti-slop issues detected in this snippet.
+                        PASS — zero static rule matches. Visual review is still mandatory.
                       </motion.div>
                     ) : (
-                      lintHits.map((hit) => (
+                      lintHits.map((hit, idx) => (
                         <motion.div
-                          key={hit.key}
+                          key={`${hit.id}-${hit.line}-${idx}`}
                           className={`lint-item ${hit.severity}`}
-                          initial={{ opacity: 0, y: 8 }}
+                          initial={{ opacity: 0, y: 6 }}
                           animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -6 }}
-                          transition={{ duration: 0.18, ease: EASE_OUT }}
+                          exit={{ opacity: 0, y: -4 }}
+                          transition={{ duration: 0.15, ease: EASE_OUT }}
                         >
                           <div className="lint-item-head">
                             <strong>{`${hit.id} · line ${hit.line}`}</strong>
@@ -673,25 +527,23 @@ export default function App() {
                   </AnimatePresence>
                 </div>
               </div>
-            </motion.div>
+            </div>
+
+            <p className="lint-disclaimer">
+              Note: <code>slop-lint.mjs</code> is a lightweight static scanner (comment stripping + multiline JSX/HTML tag &amp; CSS block parsing). Passing it does not replace visual redline review against real references.
+            </p>
           </div>
         </section>
 
-        {/* Searchable 91-resource catalog with layoutId category pills */}
+        {/* Scrollable 139-resource catalog */}
         <section className="section" id="catalog">
           <div className="container">
-            <motion.div
-              className="section-head"
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VIEWPORT}
-              transition={{ duration: 0.45, ease: EASE_OUT }}
-            >
-              <h2 className="section-title">139 curated resources</h2>
+            <div className="section-head">
+              <h2 className="section-title">{RESOURCES.length} curated resources</h2>
               <p className="section-desc">
-                Search UI libraries, AI design skills, motion/3D engines, inspiration galleries, and brand assets indexed in the skill.
+                Search UI primitives, AI design skills, aesthetic styles, motion/3D tools, inspiration sites, fonts, icons, and color systems.
               </p>
-            </motion.div>
+            </div>
 
             <div className="cat-pills" role="tablist" aria-label="Resource categories">
               {CATEGORIES.map((cat) => {
@@ -870,9 +722,8 @@ export default function App() {
           <div className="footer-links">
             <a href="https://github.com/thommybabaprs/web-craft" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://kuzvio.vercel.app/" target="_blank" rel="noopener noreferrer">Kuzvio</a>
+            <a href="https://github.com/thommybabaprs/web-craft/blob/main/skills/web-craft/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a>
             <a href="https://github.com/thommybabaprs/web-craft/blob/main/README.tr.md" target="_blank" rel="noopener noreferrer">Türkçe README</a>
-            <a href="https://github.com/thommybabaprs/web-craft/blob/main/MANDATORY.md" target="_blank" rel="noopener noreferrer">MANDATORY.md</a>
-            <a href="https://github.com/thommybabaprs/web-craft/blob/main/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a>
             <a href="https://github.com/thommybabaprs/web-craft/releases" target="_blank" rel="noopener noreferrer">Releases</a>
           </div>
         </div>

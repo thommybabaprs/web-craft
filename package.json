@@ -1,7 +1,7 @@
 {
   "name": "web-craft-skill",
-  "version": "1.6.0",
-  "description": "Modular design-engineering skill for Antigravity, Claude Code, Cursor, and Codex with zero-dependency slop-lint scanner and 139 curated resources.",
+  "version": "2.0.0",
+  "description": "Standalone design-engineering skill (15+15 architecture options, commit-pinned upstream refs, 139 curated resources) with tested slop-lint scanner.",
   "type": "module",
   "license": "MIT",
   "author": "Thommy <200362362+thommybabaprs@users.noreply.github.com>",
@@ -14,21 +14,18 @@
     "url": "https://github.com/thommybabaprs/web-craft/issues"
   },
   "bin": {
-    "slop-lint": "scripts/slop-lint.mjs"
+    "slop-lint": "skills/web-craft/scripts/slop-lint.mjs"
   },
   "files": [
-    "SKILL.md",
-    "MANDATORY.md",
-    "references/",
-    "scripts/",
-    "examples/",
+    "skills/web-craft/",
     "LICENSE",
     "README.md",
     "README.tr.md"
   ],
   "scripts": {
-    "lint:self": "node scripts/slop-lint.mjs docs --strict",
-    "check": "node --check scripts/slop-lint.mjs && node --check docs/app.js && node --check docs/resources.js"
+    "test": "node --test tests/slop-lint.test.mjs",
+    "lint:self": "node skills/web-craft/scripts/slop-lint.mjs site/src --strict",
+    "check": "node --check skills/web-craft/scripts/slop-lint.mjs && node --check tests/slop-lint.test.mjs && node --check site/src/data/resources.js && node --test tests/slop-lint.test.mjs"
   },
   "keywords": [
     "design-engineering",

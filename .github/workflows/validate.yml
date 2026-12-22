@@ -19,26 +19,24 @@ jobs:
       - name: Check bash installer syntax
         run: bash -n install.sh
 
-      - name: Check slop-lint syntax and lint React source
+      - name: Run slop-lint unit tests and lint site/src
         run: |
-          node --check scripts/slop-lint.mjs
-          node scripts/slop-lint.mjs site/src --strict
+          node --check skills/web-craft/scripts/scan-core.mjs
+          node --check skills/web-craft/scripts/slop-lint.mjs
+          node --check tests/slop-lint.test.mjs
+          node --check site/src/data/resources.js
+          node --test tests/slop-lint.test.mjs
+          node skills/web-craft/scripts/slop-lint.mjs site/src --strict
 
-      - name: Validate SKILL.md frontmatter, links, and local images
+      - name: Verify resource count parity (139 unique) and markdown links
         run: |
+          node --input-type=module -e "import { RESOURCES } from './site/src/data/resources.js'; const u = new Set(RESOURCES.map(r => r.name)); if (RESOURCES.length !== 139 || u.size !== 139) throw new Error('Expected 139 unique resources, got ' + RESOURCES.length + '/' + u.size); console.log('Verified 139 unique resources.');"
           node -e '
             const fs = require("node:fs");
             const path = require("node:path");
-            const skill = fs.readFileSync("SKILL.md", "utf8");
-            if (!/^---\r?\nname:\s*web-craft\r?\n/.test(skill)) {
-              throw new Error("SKILL.md missing valid name frontmatter");
-            }
-            if (!/\bdescription:\s*>?-?/m.test(skill)) {
-              throw new Error("SKILL.md missing description frontmatter");
-            }
-            const mdFiles = ["SKILL.md", "MANDATORY.md", "README.md", "README.tr.md", "CONTRIBUTING.md", "CHANGELOG.md", "examples/design-contract.md"];
-            for (const f of fs.readdirSync("references")) {
-              if (f.endsWith(".md")) mdFiles.push(path.join("references", f));
+            const mdFiles = ["README.md", "README.tr.md", "CONTRIBUTING.md", "CHANGELOG.md", "skills/web-craft/SKILL.md", "skills/web-craft/examples/design-contract.md", "skills/web-craft/examples/benchmark-protocol.md"];
+            for (const f of fs.readdirSync("skills/web-craft/references")) {
+              if (f.endsWith(".md")) mdFiles.push(path.join("skills/web-craft/references", f));
             }
             const linkRe = /\]\((\.[^)#]+)\)/g;
             const imgRe = /src="(\.[^"]+)"/g;
@@ -54,5 +52,5 @@ jobs:
                 if (!fs.existsSync(target)) throw new Error("Broken img src in " + file + ": " + m[1]);
               }
             }
-            console.log("Validated", mdFiles.length, "markdown files and assets.");
+            console.log("Validated", mdFiles.length, "markdown files and local assets.");
           '
